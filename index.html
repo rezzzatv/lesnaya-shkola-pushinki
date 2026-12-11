@@ -183,6 +183,22 @@
   .ftab .fl{font-size:26px;font-weight:bold;text-align:center}.ftab .fs{font-weight:bold;font-size:24px}
   .ftab .new{animation:pop .5s;background:#fff3c4;border-radius:8px}
   .prow{font-size:22px;font-weight:bold;text-align:center;line-height:2}
+  /* однокоренные слова: корень — фиолетовый с дужкой сверху, семья слов — дерево */
+  .rt{position:relative;display:inline-block;color:#8e24aa}
+  .rt::before{content:'';position:absolute;left:-1px;right:-1px;top:-.1em;height:.36em;border:3px solid #ab47bc;border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0}
+  .rwords{font-size:26px;font-weight:bold;text-align:center;line-height:1.8;margin:6px 0}.rwords.big2{font-size:32px}
+  .explain .rwords{font-size:20px;line-height:1.7}
+  .wstack{font-size:34px;font-weight:bold;text-align:center;line-height:1.35;margin:6px 0}
+  .rid{font-size:20px;font-weight:bold;line-height:2.1;text-align:center}
+  .ftree{display:flex;flex-direction:column;align-items:center;margin:6px 0}
+  .crown{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 8px;max-width:290px;min-width:200px;padding:20px 18px 16px;
+    background:radial-gradient(circle at 50% 35%,#d9f7c4,#93dc7c);border:3px solid #5fb54a;border-radius:50%;box-shadow:0 4px 0 #4f9e3c}
+  .leaf{background:#fff;border-radius:16px;padding:5px 12px 2px;font-size:24px;font-weight:bold;line-height:1.55;box-shadow:0 2px 0 #4f9e3c}
+  .leaf .pslot{margin:0;font-size:22px}
+  .trunk{width:28px;height:20px;background:#8d5a2b}
+  .troot{background:#a0703f;color:#fff;border-radius:14px 14px 26px 26px;padding:4px 18px;font-size:24px;font-weight:bold;box-shadow:0 3px 0 #6d4520;line-height:1.5}
+  .troot .rt{color:#ffe08a}.troot .rt::before{border-color:#ffe08a}
+  .tlab{font-size:15px;margin-right:8px;opacity:.9;font-weight:normal}
   /* умножение */
   .groups{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
   .grp{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:110px;border:3px solid #e2c36a;background:#fffbe6;border-radius:18px;padding:4px 6px;font-size:26px;line-height:1.15}
@@ -274,6 +290,11 @@
     .groups{gap:5px;margin:5px 0}.grp{font-size:19px;max-width:84px;padding:3px 4px;border-width:2px;border-radius:12px}
     .arr{font-size:22px;gap:3px;padding:4px}.mtab{font-size:18px;gap:0 14px}
     .choices.emo .btn{font-size:16px;padding:8px 4px}
+    .rt::before{border-width:2px}
+    .rwords{font-size:20px;line-height:1.7}.rwords.big2{font-size:24px}.explain .rwords{font-size:16px}
+    .wstack{font-size:26px}.rid{font-size:16px;line-height:1.9}
+    .crown{padding:14px 14px 12px;gap:7px 6px;max-width:250px}.leaf{font-size:18px;padding:4px 8px 1px}.leaf .pslot{font-size:17px;min-width:48px}
+    .trunk{height:12px;width:22px}.troot{font-size:19px;padding:2px 14px}.tlab{font-size:13px}
     .pyth{font-size:12px;gap:1px}.pyth span{padding:2px 0;border-radius:3px}
   }
   @media(max-width:520px){.menu{grid-template-columns:1fr}}
@@ -1157,6 +1178,160 @@ const PH_LESSONS=[
     `${PRULE.replace('class="rule"','class="rule" style="font-size:24px"')}<p class="big center">Ты всё знаешь! Теперь можно играть 🎮</p>`]}
 ];
 
+/* ================= РУССКИЙ ЯЗЫК: однокоренные слова (2 класс) ================= */
+/* корень в квадратных скобках: «[лес]ник»; ab — про что вся семья; trap — слова-обманщики; rid — загадки */
+const FAM=[
+  {r:'лес',pic:'🌲',ab:'лес',w:['[лес]','[лес]ок','[лес]ной','[лес]ник','[лес]овичок'],trap:[['лесенка','Лесенка — по ней поднимаются вверх. Это не про лес!']],
+   rid:[['Маленький лес — это…','лесок'],['Кто охраняет лес?','лесник'],['Зверь живёт в лесу. Какой он?','лесной']]},
+  {r:'гриб',pic:'🍄',ab:'грибы',w:['[гриб]','[гриб]ок','[гриб]ной','[гриб]ник','[гриб]очек'],trap:[],
+   rid:[['Маленький гриб — это…','грибок'],['Кто собирает грибы?','грибник'],['Суп из грибов — какой?','грибной']]},
+  {r:'вод',pic:'💧',ab:'воду',w:['[вод]а','[вод]ичка','[вод]ный','под[вод]ный','[вод]опад'],trap:[['водитель','Водитель водит машину. Это не про воду!']],
+   rid:[['Ласково про воду — это…','водичка'],['Корабль плывёт под водой. Какой он?','подводный'],['Вода падает со скалы. Это…','водопад']]},
+  {r:'гор',pic:'⛰️',ab:'горы',w:['[гор]а','[гор]ка','[гор]ный','при[гор]ок'],trap:[['горе','Горе — это когда очень грустно. Это не про гору!']],
+   rid:[['Маленькая гора — это…','горка'],['Воздух в горах — какой?','горный']]},
+  {r:'сад',pic:'🌷',ab:'сад',w:['[сад]','[сад]ик','[сад]овник','[сад]овый'],trap:[['садится','Садится — значит, садится на стул. Это не про сад!']],
+   rid:[['Маленький сад — это…','садик'],['Кто работает в саду?','садовник']]},
+  {r:'рыб',pic:'🐟',ab:'рыбу',w:['[рыб]а','[рыб]ка','[рыб]ак','[рыб]ный'],trap:[],
+   rid:[['Маленькая рыба — это…','рыбка'],['Кто ловит рыбу?','рыбак'],['Суп из рыбы — какой?','рыбный']]},
+  {r:'дом',pic:'🏠',ab:'дом',w:['[дом]','[дом]ик','[дом]ашний','[дом]овёнок'],trap:[],
+   rid:[['Маленький дом — это…','домик'],['Кот живёт дома. Какой он?','домашний']]},
+  {r:'кот',pic:'🐱',ab:'кота',w:['[кот]','[кот]ик','[кот]ёнок','[кот]ята'],trap:[['котёл','Котёл — в нём варят еду. Это не про кота!']],
+   rid:[['Детёныш кошки — это…','котёнок'],['Ласково про кота — это…','котик']]},
+  {r:'сол',pic:'🧂',ab:'соль',w:['[сол]ь','[сол]ёный','[сол]онка','пере[сол]ить'],trap:[['солнце','Солнце светит в небе. Это не про соль!']],
+   rid:[['В чём держат соль?','солонка'],['Огурец с солью — какой?','солёный']]},
+  {r:'зим',pic:'❄️',ab:'зиму',w:['[зим]а','[зим]ний','[зим]ушка','[зим]овать'],trap:[],
+   rid:[['Ласково про зиму — это…','зимушка'],['День зимой — какой?','зимний']]},
+  {r:'мороз',pic:'🥶',ab:'мороз',w:['[мороз]','[мороз]ный','[мороз]ец','[мороз]ить'],trap:[],
+   rid:[['Маленький мороз — это…','морозец'],['День с морозом — какой?','морозный']]},
+  {r:'лис',pic:'🦊',ab:'лису',w:['[лис]а','[лис]ичка','[лис]ёнок','[лис]ий'],trap:[['лист','Лист растёт на дереве. Это не про лису!']],
+   rid:[['Детёныш лисы — это…','лисёнок'],['Ласково про лису — это…','лисичка']]},
+  {r:'хлеб',pic:'🍞',ab:'хлеб',w:['[хлеб]','[хлеб]ный','[хлеб]ница','[хлеб]ушек'],trap:[],
+   rid:[['В чём хранят хлеб?','хлебница'],['Ласково про хлеб — это…','хлебушек']]},
+  {r:'нос',pic:'👃',ab:'нос',w:['[нос]','[нос]ик','[нос]атый'],trap:[['носит','Носит — значит, несёт в руках. Это не про нос!']],
+   rid:[['Маленький нос — это…','носик']]},
+  {r:'цвет',pic:'🌸',ab:'цветы',w:['[цвет]ок','[цвет]очек','[цвет]ник','[цвет]очный'],trap:[],
+   rid:[['Маленький цветок — это…','цветочек'],['Клумба с цветами — это…','цветник']]}
+];
+const strip=s=>s.replace(/[\[\]]/g,'');
+const rw=s=>s.replace(/\[(.+?)\]/,'<span class="rt">$1</span>');
+const rtS=r=>`<span class="rt">${r}</span>`;
+const famBy=r=>FAM.find(f=>f.r===r);
+const rawOf=(f,w)=>f.w.find(x=>strip(x)===w)||w;
+const fwords=f=>f.w.map(strip).filter(w=>w!=='подводная');
+const ROOT_RULE=`<div class="rule">Однокоренные слова — одна семья: общий корень и близкий смысл!</div>`;
+/* дерево семьи слов: слова — листья на кроне, корень — под землёй */
+const ftree=(leaves,root)=>`<div class="ftree"><div class="crown">${leaves.map(h=>`<span class="leaf">${h}</span>`).join('')}</div><div class="trunk"></div><div class="troot">${root}</div></div>`;
+const famTree=(f,arcs=true)=>ftree(f.w.filter(x=>strip(x)!=='подводная').slice(0,4).map(x=>arcs?rw(x):strip(x)),arcs?`<span class="tlab">корень</span>${rtS(f.r)}`:`${f.pic}`);
+const famLine=f=>`<div class="rwords">${f.w.filter(x=>strip(x)!=='подводная').map(rw).join(', ')}</div>`;
+const famWhy=f=>`<p>Общий корень ${rtS(f.r)}, и все слова — про <b>${f.ab}</b>.</p>`;
+/* неверные «общие части» для выбора */
+function wrongParts(f){const r=f.r,ws=fwords(f),out=new Set();
+  if(r.length>2)out.add(r.slice(0,-1));
+  out.add(r.slice(1));
+  ws.forEach(w=>{const i=w.indexOf(r);if(i>=0&&w.length>i+r.length)out.add(r+w[i+r.length])});
+  ws.forEach(w=>{const i=w.indexOf(r);if(i>=0&&w.length>i+r.length+1)out.add(w.slice(i+r.length))});
+  out.delete(r);return shuffle([...out].filter(x=>x.length>1)).slice(0,3)}
+/* слово с дужкой над буквами [s, s+n) */
+const arcAt=(w,s,n)=>w.slice(0,s)+`<span class="rt">${w.slice(s,s+n)}</span>`+w.slice(s+n);
+/* слова из других семей (без обманщиков этой семьи) */
+const others=(f,n)=>shuffle(FAM.filter(g=>g!==f).map(g=>pick(fwords(g)))).slice(0,n);
+
+function buildRoots(){const L=[],TR=FAM.filter(f=>f.trap.length);
+  // 1. Найди родственника
+  {const f=pick(FAM),ws=fwords(f),base=ws[0],ans=pick(ws.slice(1)),tr=f.trap.length?[f.trap[0][0]]:[];
+   L.push({type:'choice',face:'🐿️',q:`Какое слово — родственник слова «${base}»? Выбери ответ внизу 👇`,html:`<div class="wcard"><span class="pic">${f.pic}</span>${base}</div>`,
+     opts:shuffle([ans,...tr,...others(f,3-tr.length)]),ans,
+     exp:()=>`<div class="explain"><p>«${ans}» — родственник слова «${base}».</p>${famLine(f)}${famWhy(f)}${tr.length?`<p>${f.trap[0][1]}</p>`:''}</div>`});}
+  // 2. Найди лишнее (слово-обманщик)
+  {const f=pick(TR),three=shuffle(fwords(f)).slice(0,3),odd=pick(f.trap);
+   L.push({type:'choice',face:'🦊',q:'Три слова — одна семья. А одно слово только похоже на них. Найди лишнее!',html:`<div class="story">${f.pic}</div>`,
+     opts:shuffle([...three,odd[0]]),ans:odd[0],
+     exp:()=>`<div class="explain"><p>${three.map(w=>rw(rawOf(f,w))).join(', ')} — одна семья, все про <b>${f.ab}</b>.</p><p><b>${odd[0]}</b> — лишнее. ${odd[1]}</p></div>`});}
+  // 3. Общая часть
+  {const f=pick(FAM.filter(f=>f.w.length>=4)),ws=shuffle(fwords(f)).slice(0,3);
+   L.push({type:'choice',face:'🦉',q:'Какая часть есть во всех словах? Это и есть корень!',html:`<div class="wstack">${ws.join('<br>')}</div>`,
+     opts:shuffle([f.r,...wrongParts(f)]),ans:f.r,
+     exp:()=>`<div class="explain"><p>Ищем, что во всех словах <b>одинаковое</b>.</p><div class="rwords">${ws.map(w=>rw(rawOf(f,w))).join('<br>')}</div><p>Корень — ${rtS(f.r)}.</p></div>`});}
+  // 4. Загадка: какое слово подходит по смыслу
+  {const f=pick(FAM.filter(f=>f.rid.length)),[rq,ra]=pick(f.rid),ds=shuffle(fwords(f).filter(w=>w!==ra&&w!=='подводный')).slice(0,3);
+   L.push({type:'choice',face:'🐰',q:`Загадка! ${rq} Выбери ответ внизу 👇`,html:`<div class="story">${f.pic}</div>`,
+     opts:shuffle([ra,...ds]),ans:ra,
+     exp:()=>`<div class="explain"><p>${rq} — <b>${ra}</b>.</p><p>Все слова на кнопках — родственники, но смысл у каждого <b>свой</b>.</p>${famLine(f)}</div>`});}
+  // 5. Ёжик: родственники или нет?
+  {const good=Math.random()<0.5,f=good?pick(FAM):pick(TR),ws=fwords(f),a=ws[0],b=good?pick(ws.slice(1)):pick(f.trap)[0];
+   L.push({type:'tf',face:'🦔',q:'Ёжик Колючкин говорит, что эти слова — родственники. Он прав или ошибся?',html:`<div class="wcard">${a} — ${b}</div>`,
+     isOk:good,r:'«не родственники»',
+     exp:()=>`<div class="explain">${good?`<p>Ёжик <b>прав</b>!</p><div class="rwords">${rw(rawOf(f,a))} — ${rw(rawOf(f,b))}</div>${famWhy(f)}`:
+       `<p>Ёжик ошибся. Буквы ${rtS(f.r)} общие, а смысл разный.</p><p>${f.trap.find(t=>t[0]===b)[1]}</p>`}${ROOT_RULE}</div>`});}
+  // 6. Ёжик выделил корень
+  {const f=pick(FAM),raw=pick(f.w.filter(x=>strip(x)!=='подводная')),w=strip(raw),s=raw.indexOf('['),n=f.r.length,ok=Math.random()<0.5;
+   let ws=s,wn=n;if(!ok){const v=[];if(n>2)v.push([s,n-1]);if(w.length>s+n)v.push([s,n+1]);if(s>0)v.push([0,s+n]);if(!v.length)v.push([s,n-1]);[ws,wn]=pick(v)}
+   L.push({type:'tf',face:'🦔',q:'Ёжик Колючкин выделил корень дужкой. Он прав или ошибся?',html:`<div class="wcard"><span class="pic">${f.pic}</span>${arcAt(w,ws,wn)}</div>`,
+     isOk:ok,r:rw(raw),
+     exp:()=>`<div class="explain"><p>Подберём родственников и найдём общую часть.</p>${famLine(f)}<p>Корень — ${rtS(f.r)}. Правильно так <b>${rw(raw)}</b></p></div>`});}
+  // 7. Где все слова однокоренные
+  {const f=pick(FAM.filter(f=>f.w.length>=4)),ws=shuffle(fwords(f)),ok=ws.slice(0,3).join(', '),
+     o2=f.trap.length?[ws[0],ws[1],f.trap[0][0]].join(', '):[ws[0],ws[1],others(f,1)[0]].join(', '),
+     o3=[ws[2],...others(f,2)].join(', '),o4=others(f,3).join(', ');
+   L.push({type:'choice',face:'🐻',q:'В какой строчке <b>все</b> слова — одна семья?',html:'',cls:' one',
+     opts:shuffle([ok,o2,o3,o4]),ans:ok,
+     exp:()=>`<div class="explain"><p>${ws.slice(0,3).map(w=>rw(rawOf(f,w))).join(', ')} — одна семья.</p>${famWhy(f)}${f.trap.length?`<p>${f.trap[0][1]}</p>`:''}</div>`});}
+  // 8. Собери семью на дереве
+  L.push(treeTask(pick(FAM),3,false,'🐿️','Собери семью слов на дереве! Нажми на слово-родственник — оно прилетит на ветку.'));
+  // 9-10. Проверь пару слов по двум правилам
+  L.push(pairTask(true));
+  L.push(pairTask(false));
+  // 11. Загадки Пушинки
+  {const f=pick(FAM.filter(f=>f.rid.length>=2)),rids=shuffle(f.rid).slice(0,Math.min(3,f.rid.length)),ws=fwords(f).filter(w=>w!=='подводный');
+   L.push(slotTask({face:'🦉',q:'Отгадай загадки Пушинки! Все отгадки — из одной семьи слов.',html:`<div class="story" style="font-size:40px">${f.pic}</div>`,
+     steps:rids.map(([q,a])=>({a,opts:shuffle([a,...shuffle(ws.filter(w=>w!==a)).slice(0,2)])})),
+     line:s=>rids.map(([q,a],i)=>`<div class="rid">${q} ${slot(i,s,rw(rawOf(f,a)))}</div>`).join(''),
+     hint:i=>`${rids[i][0]} — <b>${rids[i][1]}</b>.`,extra:()=>famWhy(f)}));}
+  // 12. Финал: вся семья, есть слова-обманщики
+  L.push(treeTask(pick(TR.filter(f=>f.w.length>=4)),3,true,'🏆','Последнее задание! Собери семью слов. Осторожно, есть слово-обманщик!'));
+  return mixTasks(L);
+}
+/* дерево с пустыми ветками: первое слово уже растёт, остальные надо найти */
+function treeTask(f,n,withTrap,face,q){const raws=f.w.filter(x=>strip(x)!=='подводная'),base=raws[0],leaves=shuffle(raws.slice(1)).slice(0,n);
+  const steps=leaves.map((lf,i)=>{const ds=others(f,withTrap&&f.trap.length?2:3);if(withTrap&&f.trap.length)ds.push(f.trap[0][0]);
+    return {a:strip(lf),opts:shuffle([strip(lf),...ds])}});
+  return slotTask({face,q,html:'',steps,
+    line:s=>ftree([rw(base),...leaves.map((lf,i)=>slot(i,s,rw(lf)))],`<span class="tlab">корень</span>${rtS(f.r)}`),
+    hint:i=>`«${strip(leaves[i])}» — родственник слова «${strip(base)}». Общий корень ${rtS(f.r)}, и оба слова — про <b>${f.ab}</b>.${withTrap&&f.trap.length?` А ${f.trap[0][1].replace(/^\S+/,w=>'«'+w.toLowerCase()+'»')}`:''}`,
+    extra:()=>ROOT_RULE})}
+/* пара слов: общая часть? близкий смысл? однокоренные? */
+function pairTask(good){const f=good?pick(FAM):pick(FAM.filter(f=>f.trap.length)),ws=fwords(f),a=ws[0],b=good?pick(ws.slice(1)):f.trap[0][0],yn=good?'да':'нет';
+  return slotTask({face:good?'🐰':'🦊',q:'Проверь, родственники ли слова. Нажимай ответы — они прилетят в окошки.',html:`<div class="wcard">${a} — ${b}</div>`,
+    steps:[{a:f.r,opts:shuffle([f.r,...wrongParts(f).slice(0,2)])},{a:yn,opts:['да','нет']},{a:yn,opts:['да','нет']}],
+    line:s=>`<div class="prow">Общая часть ${slot(0,s,rtS(f.r))}<br>Смысл близкий? ${slot(1,s,yn)}<br>Однокоренные? ${slot(2,s,yn)}</div>`,
+    hint:i=>[`В обоих словах есть буквы ${rtS(f.r)}.`,
+      good?`Оба слова — про <b>${f.ab}</b>. Смысл близкий.`:f.trap[0][1],
+      good?'Есть общий корень и близкий смысл. Значит, слова <b>однокоренные</b>!':'Общие буквы есть, а смысл разный. Значит, слова <b>не однокоренные</b>!'][i],
+    extra:()=>ROOT_RULE})}
+
+const ROOT_LESSONS=[
+  {title:'Слова-родственники',face:'🐿️',chunks:[
+    `<p class="big">У Пушинки большая <b>семья</b>: мама, папа, сестрички и братики.</p><div class="story">🐿️🐿️🐿️🐿️</div><p class="big">У слов тоже бывают <b>семьи</b>! Такие слова — <b>родственники</b>.</p>`,
+    `<p class="big">Вот семья слова <b>лес</b>.</p>${famTree(famBy('лес'),false)}<p class="big center">Все эти слова — про <b>лес</b> 🌲</p>`,
+    `<p class="big">Слова-родственники называются <b>однокоренные</b>.</p><div class="story">🌱</div><p class="big center">Почему? Потому что у них <b>один корень</b>!</p>`]},
+  {title:'Корень — общая часть',face:'🦉',chunks:[
+    `<p class="big">Дерево растёт из <b>корня</b>. И слова растут из общей части — <b>корня</b>!</p>${famTree(famBy('лес'))}`,
+    `<p class="big">Корень отмечаем <b>дужкой</b> сверху.</p><div class="rwords big2">${famBy('гриб').w.slice(0,4).map(rw).join('<br>')}</div>`,
+    `<p class="big">В корне живёт <b>главный смысл</b> слова.</p><div class="plist">${rw('[гриб]ок')} — маленький гриб<br>${rw('[гриб]ник')} — собирает грибы<br>${rw('[гриб]ной')} — суп из грибов</div><p class="big center">Везде есть <b>гриб</b> 🍄</p>`]},
+  {title:'Как найти корень',face:'🦊',chunks:[
+    `<p class="big"><b>Шаг 1.</b> Подбери слова-родственники.</p><div class="wcard"><span class="pic">🐟</span>рыба</div><div class="plist">рыбка, рыбак, рыбный</div>`,
+    `<p class="big"><b>Шаг 2.</b> Найди у них <b>общую часть</b>.</p><div class="rwords big2">${famBy('рыб').w.map(rw).join('<br>')}</div>`,
+    `<p class="big"><b>Шаг 3.</b> Отметь корень дужкой.</p>${famTree(famBy('рыб'))}<p class="big center">Корень — ${rtS('рыб')} 🎉</p>`]},
+  {title:'Два главных правила',face:'🐰',chunks:[
+    `<div class="memo"><b>📋 Слова однокоренные, если</b><ol><li>у них есть <b>общая часть</b> — корень</li><li>они <b>близки по смыслу</b></li></ol></div><p class="big center">Нужны <b>оба</b> правила!</p>`,
+    `<p class="big">Проверим слова <b>зима</b> и <b>зимний</b>.</p><div class="wcard">${rw('[зим]а')} — ${rw('[зим]ний')}</div><div class="plist">общая часть ✔<br>близкий смысл ✔</div><p class="big center">Однокоренные! ❄️</p>`]},
+  {title:'Осторожно, ловушка!',face:'🦔',chunks:[
+    `<p class="big">Ёжик Колючкин сказал: «<b>Вода</b> и <b>водитель</b> — родственники!»</p><div class="story">💧 🚗</div><p class="big">Буквы <b>вод</b> есть в обоих словах…</p>`,
+    `<p class="big">Но <b>водитель</b> водит машину. Это не про воду!</p><div class="plist">общая часть ✔<br>близкий смысл ❌</div><p class="big center">Слова <b>не однокоренные</b>!</p>`,
+    `<p class="big">Ещё слова-обманщики. Похожи, а смысл разный!</p><div class="plist">гора ⛰️ — горе 😢<br>соль 🧂 — солнце ☀️<br>лиса 🦊 — лист 🍃</div>`,
+    `${ROOT_RULE.replace('class="rule"','class="rule" style="font-size:24px"')}<p class="big center">Ты всё знаешь! Теперь можно играть 🎮</p>`]}
+];
+
 /* ================= МАТЕМАТИКА: умножение (2 класс) ================= */
 const MRULE=`<div class="rule">Умножение — это сумма одинаковых слагаемых!</div>`;
 const groups=(a,k,e='🌰')=>`<div class="groups">${Array(k).fill(`<span class="grp">${e.repeat(a)}</span>`).join('')}</div>`;
@@ -1286,7 +1461,10 @@ const SUBJECTS=[
      master:'Ты настоящий знаток частей речи! 📚✨',p1:'Вот это да! Настоящий знаток слов! 🧠',p2:'Отлично разбираешь слова! 💪'},
     {subj:'rus',icon:'🔔',name:'Фонетический разбор',sub:'звуки и буквы, слоги, ударение',story:'🐿️👂🔔',h1:'Пушинка слушает звуки!',
      intro:'Учимся делать <b>фонетический разбор</b> слова!',tsub:'Пушинка расскажет про звуки и буквы',lessons:PH_LESSONS,build:buildPhon,rule:PRULE,
-     master:'Ты настоящий знаток звуков и букв! 👂✨',p1:'Вот это слух! Настоящий знаток звуков! 👂',p2:'Отлично слышишь звуки! 💪'}]}
+     master:'Ты настоящий знаток звуков и букв! 👂✨',p1:'Вот это слух! Настоящий знаток звуков! 👂',p2:'Отлично слышишь звуки! 💪'},
+    {subj:'rus',icon:'🌳',name:'Однокоренные слова',sub:'семья слов и корень',story:'🐿️🌳🍄',h1:'Пушинка ищет семьи слов!',
+     intro:'Учимся находить <b>однокоренные слова</b> и <b>корень</b>!',tsub:'Пушинка расскажет про слова-родственников',lessons:ROOT_LESSONS,build:buildRoots,rule:ROOT_RULE,
+     master:'Ты настоящий знаток семей слов! 🌳✨',p1:'Вот это да! Вся семья в сборе! 🌳',p2:'Отлично находишь корень! 💪'}]}
 ];
 
 startScreen();
