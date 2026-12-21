@@ -494,6 +494,93 @@
   .p-frac:last-child{color:#235a3e;background:#e1f3dc}
   .p-frac span:first-child{border-bottom:2px solid currentColor}
   summary:focus-visible{outline:3px solid #2655b6;border-radius:10px}
+  /* Часы. Цвета и длина стрелок совпадают с обозначениями на кнопках. */
+  .clock,.clock-lesson{--hour:#1958ae;--minute:#c53829}
+  .clock{width:100%;margin:auto;text-align:center;line-height:1.28}
+  .clock-lesson{font-size:clamp(17px,2.7vw,22px);line-height:1.4}
+  .clock-lesson p{margin:0 0 8px}
+  .clock-lesson .blue{color:var(--hour)}
+  .clock-lesson .red{color:var(--minute)}
+  .clock-invite{background:#edf7e4;color:#204e2e;border-radius:16px;padding:10px 14px;font-weight:bold}
+  .clock-work{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px auto}
+  .clock-face{display:block;width:min(100%,clamp(244px,39dvh,350px));height:auto;overflow:visible;
+    touch-action:none;user-select:none;cursor:grab;filter:drop-shadow(0 4px 2px #64441b29)}
+  .clock-face:active{cursor:grabbing}
+  .clock-face text{font-family:"Segoe UI",sans-serif;font-weight:750;text-anchor:middle;dominant-baseline:central}
+  .clock-face .clock-hand{transform-origin:0 0;transition:transform .23s ease-out}
+  .clock.moving .clock-hand{transition:none}
+  .clock-face .clock-hour{color:var(--hour)}
+  .clock-face .clock-minute{color:var(--minute)}
+  .clock-face .clock-digits{paint-order:stroke;stroke:#fffdf3;stroke-width:3px;stroke-linejoin:round}
+  .clock-face:not([onpointerdown]){cursor:default;margin:0 auto;touch-action:auto}
+  .clock-tools{width:min(100%,360px);display:flex;flex-direction:column;gap:8px}
+  .clock-row{display:flex;align-items:center;gap:6px;background:#e6f1ff;color:var(--hour);padding:6px;border-radius:17px}
+  .clock-row.minutes{background:#ffede5;color:var(--minute)}
+  .clock-row strong{min-width:94px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding-left:6px;font-size:clamp(16px,2.4vw,20px)}
+  .clock-row i{background:currentColor;display:block;width:34px;height:7px;position:relative;border-radius:6px}
+  .clock-row.minutes i{width:58px;height:4px}
+  .clock-row i:after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left:10px solid;border-right:0}
+  .clock-row button,.clock-extra button{min-height:44px;font:inherit;font-weight:bold;cursor:pointer;border:none;border-radius:12px}
+  .clock-row button{background:white;color:inherit;padding:5px 1px;flex:1;font-size:clamp(19px,3vw,24px);box-shadow:0 2px #1a326c29}
+  .clock-row button:active,.clock-extra button:active{transform:translateY(2px);box-shadow:none}
+  .clock-extra{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .clock-extra button{padding:7px 12px;color:#25513a;background:#e0f3cc}
+  .clock-extra button.play-hour{background:#236e48;color:#fff}
+  .clock-extra button.clock-help{color:#714207;background:#ffedab}
+  .clock-help[aria-pressed=true]{box-shadow:inset 0 0 0 2px #c78424}
+  .clock-targets{display:none;pointer-events:none}
+  .clock.hinting .clock-targets{display:block}
+  .clock-now{font:bold clamp(26px,4.6vw,36px)/1.15 "Segoe UI",sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .clock-now span:first-child{color:var(--hour)}
+  .clock-now span:last-child{color:var(--minute)}
+  .clock-status{font-size:clamp(16px,2.6vw,20px);color:#365744;font-weight:bold}
+  .clock-status:empty{display:none}
+  .clock-status.good{border-radius:12px;background:#e4f9d5;padding:7px;color:#165530}
+  .clock.finished .clock-tools,.clock.finished .clock-status{display:none}
+  .clock.finished .clock-face{pointer-events:none}
+  .clock-instruction{font-size:clamp(17px,2.9vw,23px);line-height:1.35}
+  .clock-instruction .p-question,.clock-instruction .p-condition{padding:9px 14px;font-size:inherit}
+  .clock-instruction .p-question{gap:8px}
+  .clock-hint{margin:5px 0;color:#53634f;font-size:clamp(15px,2.3vw,18px);text-align:center}
+  .card:has(.clock) .tnav.bottom{padding-top:8px}
+  .card:has(.clock) .next{margin-top:7px}
+  .card:has(.clock) .slide{justify-content:flex-start}
+  .card:has(.clock) .chunk.fresh{animation:none}
+  @media(min-width:660px){
+    .clock-work{flex-direction:row;justify-content:center;gap:clamp(12px,2.5vw,25px);margin:12px auto}
+    .clock-face{width:min(49%,355px)}
+    .clock-tools{width:47%;gap:14px}
+    .clock-row strong{min-width:80px}
+    .clock-tools .clock-status{line-height:1.4}
+  }
+  @media(max-width:659px){
+    .card:has(.clock) .who{margin-bottom:2px}
+    .card:has(.clock) .chunk{margin:4px 0}
+    .card:has(.clock) .sdots{margin-top:0}
+    .clock-lesson{line-height:1.28}
+    .clock-lesson p{margin-bottom:5px}
+    .clock-invite{padding:7px 10px}
+    .clock-work{margin:4px auto;gap:6px}
+    .clock-lesson .clock-face{width:min(100%,clamp(224px,31dvh,310px))}
+    .clock[data-mode="game"] .clock-face{width:min(100%,clamp(224px,36dvh,325px))}
+    .clock-row{padding:4px 6px}
+    .clock-tools{gap:6px}
+    .clock[data-mode="learn"] .clock-tools{display:grid;grid-template-columns:auto 1fr;align-items:center}
+    .clock[data-mode="learn"] .clock-extra{grid-area:1/2}
+    .clock-row,.clock-status{grid-column:1/-1}
+    .clock-extra button{padding:4px 10px}
+    .clock-hint{margin:1px 0}
+    .card:has(.clock) .fb:empty{display:none}
+    .card:has(.clock) .next{margin-top:5px}
+  }
+  @media(max-width:380px){
+    .clock-row{gap:4px;padding:5px}
+    .clock-row strong{min-width:76px;padding-left:2px}
+    .clock-extra button{padding:5px 8px;font-size:16px}
+    .clock-extra{gap:4px}
+    .clock-now{font-size:23px}
+  }
+  @media(prefers-reduced-motion:reduce){.clock-face .clock-hand{transition:none}}
   @media(max-width:420px){
     .learn-options{grid-template-columns:1fr 1fr}
     .tnav.bottom .btn{font-size:17px;padding:11px 9px}
@@ -798,7 +885,7 @@ function resetView(){
 
 // Для следующей проверки добавьте класс целиком или код отдельной темы.
 const openGrades = new Set([2]);
-const openTopics = new Set(['6-math-3']);
+const openTopics = new Set(['1-math-3','6-math-3']);
 const subjectOpen = subject => subject.topics.some(t => t.isOpen);
 const gradeOpen = grade => curriculum[grade].some(subjectOpen);
 const lockIcon = '<span class="lock" aria-hidden="true">🔒</span>';
@@ -1003,7 +1090,10 @@ function showTask(){
     <div class="num-label">Задание ${idx+1} из ${tasks.length}</div>
     ${t.finalAnswerOnly?'':`<div class="who"><div class="face">${t.face}</div><div class="bubble">${t.q}</div></div>`}
     <div id="main">${t.html}</div><div id="stepsBox"></div><div id="fb" class="fb"></div><div id="ctl"></div></div>`;
-  if(t.type==='choice')renderChoices();
+  if(t.type==='clock'){
+    document.getElementById('ctl').innerHTML='<button class="btn green next" onclick="checkClock()">Проверить время ✓</button>';
+  }
+  else if(t.type==='choice')renderChoices();
   else if(t.type==='tf')renderTF();
   else if(t.parse)renderSteps();
   else{if(t.type==='steps')renderSteps();renderPad();}
@@ -1114,6 +1204,10 @@ function win(extra=''){const t=tasks[idx];st.done=true;
 /* --- ошибка --- */
 function miss(correct,reveal,final=false){const t=tasks[idx];st.err=true;st.tries++;st.input='';oops();crackNut();
   const fb=document.getElementById('fb');
+  if(t.type==='clock'&&st.tries===1){
+    fb.innerHTML='<div class="answer-note" role="status">Пока неверно. Проверь обе стрелки и попробуй ещё раз.</div>';
+    return;
+  }
   if(t.finalAnswerOnly&&st.tries===1&&!final){
     const box=document.getElementById('ans');
     box.value='';box.focus({preventScroll:true});
@@ -1847,7 +1941,13 @@ const curriculum = {
         ['?, 4, 5','3','Перед четвёркой стоит тройка.'],
         ['5, 6, ?','7','К шести прибавь один.'],
         ['8, ?, 10','9','Между восьмёркой и десяткой стоит девятка.']
-      ])
+      ]),
+    {icon:'🕒',name:'Часы',story:'🐿️ 🕰️',sub:'учимся узнавать время и двигать стрелки',
+     intro:'У Пушинки новые часы! Давай научимся узнавать время и ставить стрелки.',
+     tsub:'Двигай стрелки и смотри, как идёт время',count:12,lessonPlan:clockLessons,clock:true,finalAnswerOnly:true,
+     roundPlan:['hour','onTime','laterHour','half','halfLater','quarter','threeQuarter','fives','lateMinutes','minutes','laterFive','laterQuarter'],
+     rule:'<div class="rule">Короткая стрелка показывает часы, длинная — минуты. За полный круг длинной стрелки проходит один час.</div>',
+     master:'Теперь ты умеешь показывать время на часах! ⭐',p1:'Точно по часам! ⭐',p2:'Отлично получилось! 🌰'}
   ],[
     guidedTopic('🔤','Гласные буквы','Вставь пропущенную гласную',
       'Гласные буквы — а, о, у, ы, э, я, ё, ю, и, е. Произнеси слово по картинке и послушай, какой звук тянется.',
@@ -2275,6 +2375,7 @@ function numeric(prompt,value,why,ask,min=0){
   return question(prompt,value,why,wrong,ask);
 }
 function asTask(row,topic,i){
+  if(topic.clock)return clockTask(row);
   const {prompt,answer,why,choices}=row;
   const ask=row.ask||topic.sub;
   const html=row.display||'<div class="study-example'+(row.group?' prop-text':'')+'">'+esc(prompt)+'</div>';
@@ -2327,6 +2428,355 @@ function bankRound(topic,history){
     });
   }
   return shuffle(candidates.slice(0,topic.count)).map((row,i)=>asTask(row,topic,i));
+}
+
+/* Часы. Одно значение времени задаёт положение обеих стрелок. */
+const clockWrap=(n,period=720)=>((n%period)+period)%period;
+const clockHour=t=>Math.floor(clockWrap(t)/60)||12;
+const clockDigits=t=>String(clockWrap(t,60)).padStart(2,'0');
+const clockText=t=>clockHour(t)+':'+clockDigits(t);
+const clockHours=h=>h+' '+plural(h,['час','часа','часов']);
+const clockMinutes=m=>m+' '+plural(m,['минута','минуты','минут']);
+const clockAngles=t=>({hour:clockWrap(t)/2,minute:clockWrap(t,60)*6});
+function clockFace(t,scale,readOnly,goal=null){
+  const {hour,minute}=clockAngles(t);
+  const ticks=seq(60,0).map(k=>{
+    const big=k%5===0;
+    return `<path transform="rotate(${k*6})" d="M0 -108v${big?10:4}" stroke="${big?'#234b60':'#748989'}" stroke-width="${big?3.6:1.6}" stroke-linecap="round"/>`;
+  }).join('');
+  const labels=(r,minutes)=>seq(12).map(k=>{
+    const angle=Math.PI*k/6;
+    const number=minutes?String(k*5%60).padStart(2,'0'):k;
+    return `<text x="${(r*Math.sin(angle)).toFixed(2)}" y="${(-r*Math.cos(angle)).toFixed(2)}">${number}</text>`;
+  }).join('');
+  const targets=goal===null?'':`<g class="clock-targets" stroke-width="3" stroke-dasharray="4 2">
+    <circle transform="rotate(${clockAngles(goal).hour})" cy="-64" r="11" fill="#accfff88" stroke="#1958ae"/>
+    <circle transform="rotate(${clockAngles(goal).minute})" cy="-104" r="9" fill="#ffb69e99" stroke="#c53829"/>
+  </g>`;
+  return `<svg class="clock-face" viewBox="-142 -142 284 284" role="img" aria-label="Стрелочные часы"
+    ${readOnly?'':'onpointerdown="clockGrab(this,event)"'} xmlns="http://www.w3.org/2000/svg">
+    <circle r="139" fill="#326451"/>
+    <circle r="135" fill="#87c593" stroke="#ddf4b0" stroke-width="2"/>
+    <circle r="129" fill="#fffdf3" stroke="#35775a" stroke-width="2"/>
+    <circle r="119" fill="none" stroke="#fff0d9" stroke-width="17"/>
+    <circle class="clock-sweep" r="103" transform="rotate(-90)" fill="none" pathLength="60" stroke="#ffc8aa" stroke-width="12" stroke-dasharray="${scale?clockWrap(t,60):0} 60"/>
+    <g>${ticks}</g>
+    <g font-size="13.5" fill="#b03421" class="clock-scale" visibility="${scale?'visible':'hidden'}">${labels(119,true)}</g>
+    <g class="clock-hand clock-minute" style="transform:rotate(${minute}deg)">
+      <path d="M0 13V-94" stroke="white" stroke-width="8" stroke-linecap="round"/>
+      <path d="M0 13V-99" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M0 -108L-6.5 -94H6.5Z" fill="currentColor"/>
+    </g>
+    <g class="clock-digits" font-size="22" fill="#153f77">${labels(82,false)}</g>
+    <g class="clock-hand clock-hour" style="transform:rotate(${hour}deg)">
+      <path d="M0 9V-52" stroke="white" stroke-width="12" stroke-linecap="round"/>
+      <path d="M0 9V-52" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+      <path d="M0 -68L-11 -48H11Z" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+    ${targets}
+    <circle r="9" stroke="#634523" fill="#ffca57" stroke-width="2.5"/><circle r="3" fill="#7c4c22"/>
+  </svg>`;
+}
+function clockButtons(hours,step){
+  const label=hours?'Часы':'Минуты';
+  const values=hours?[-60,60]:step===1?[-5,-1,1,5]:[-5,5];
+  return `<div class="clock-row ${hours?'hours':'minutes'}" role="group" aria-label="${label}">
+    <strong><i aria-hidden="true"></i>${label}</strong>${values.map(n=>{
+      const k=Math.abs(n);
+      const units=hours?'1 час':k===1?'1 минуту':'5 минут';
+      return `<button type="button" aria-label="${n>0?'Вперёд':'Назад'} на ${units}" onclick="clockNudge(this,${n})">${n>0?'+':'−'}${hours?1:k}</button>`;
+    }).join('')}</div>`;
+}
+function clockWidget(start,{mode='learn',step=1,goal=null,scale=true}={}){
+  const learn=mode==='learn', demo=mode==='demo', game=mode==='game';
+  const live=learn||demo;
+  const digital=`<div class="clock-now"><span>${clockHour(start)}</span> : <span>${clockDigits(start)}</span></div>`;
+  return `<div class="clock" data-mode="${mode}" data-start="${start}" data-time="${start}" data-long="${start%60}" data-step="${step}" ${goal===null?'':'data-goal="'+goal+'"'}>
+    <div class="clock-work">
+      ${clockFace(start,scale,demo,goal)}
+      <div class="clock-tools">
+        ${live?digital:''}
+        ${demo?'':clockButtons(true,step)+clockButtons(false,step)}
+        ${game?'<div class="clock-hint">Потяни стрелки или нажимай кнопки.</div>':
+          `<div class="clock-extra">
+            ${demo?'<button type="button" class="play-hour" onclick="playClockHour(this)">▶ Показать час</button>':''}
+            ${goal===null?'':'<button type="button" class="clock-help" aria-pressed="false" onclick="hintClock(this)">Подсказка</button>'}
+            <button type="button" onclick="resetClock(this)">↻ Сначала</button>
+          </div>`}
+        <div class="clock-status" role="status">${demo?'Сейчас ровно 4 часа.':''}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function clockPracticeStatus(root){
+  const status=root.querySelector('.clock-status');
+  const time=clockWrap(Number(root.dataset.time));
+  const good=time===Number(root.dataset.goal);
+  if(good&&!status.classList.contains('good'))tones([523,659,784]);
+  status.classList.toggle('good',good);
+  status.textContent=good?'Верно! На часах '+clockText(time)+'.':
+    root.classList.contains('hinting')?'Направь каждую стрелку в кружок её цвета.':'';
+}
+function hintClock(button){
+  const root=button.closest('.clock');
+  button.setAttribute('aria-pressed',String(root.classList.toggle('hinting')));
+  clockPracticeStatus(root);
+}
+function setClock(root,time,instant=false){
+  const old=Number(root.dataset.time);
+  // Считаем поворот без скачка назад при переходе через 12.
+  const delta=time-old;
+  const long=Number(root.dataset.long)+delta%60;
+  root.dataset.long=long;
+  root.dataset.time=time;
+  root.classList.toggle('moving',instant);
+  root.querySelector('.clock-hour').style.transform='rotate('+time/2+'deg)';
+  root.querySelector('.clock-minute').style.transform='rotate('+long*6+'deg)';
+  const game=root.dataset.mode==='game';
+  const arc=root.querySelector('.clock-sweep');
+  if(!game)arc.setAttribute('stroke-dasharray',clockWrap(time,60)+' 60');
+  const digital=root.querySelector('.clock-now');
+  if(digital){
+    digital.firstElementChild.textContent=clockHour(time);
+    digital.lastElementChild.textContent=clockDigits(time);
+  }
+  const status=root.querySelector('.clock-status');
+  if(root.dataset.mode==='demo'){
+    const passed=time-Number(root.dataset.start);
+    arc.setAttribute('stroke-dasharray',passed+' 60');
+    status.textContent=passed===60?'Прошло 60 минут. Теперь ровно 5 часов!':passed?'Прошло минут — '+passed+' из 60.':'Сейчас ровно 4 часа.';
+  }else if(root.hasAttribute('data-goal')){
+    clockPracticeStatus(root);
+  }
+  if(game&&st&&!st.done)document.getElementById('fb').innerHTML='';
+}
+function clockNudge(button,delta){
+  const root=button.closest('.clock');
+  if(!root.classList.contains('finished'))setClock(root,Number(root.dataset.time)+delta);
+}
+function resetClock(button){
+  const root=button.closest('.clock');
+  cancelAnimationFrame(root.clockFrame);
+  root.classList.remove('hinting');
+  root.querySelector('.clock-help')?.setAttribute('aria-pressed','false');
+  root.dataset.playing='no';
+  const play=root.querySelector('.play-hour');
+  if(play)play.textContent='▶ Показать час';
+  setClock(root,Number(root.dataset.start),true);
+}
+function playClockHour(button){
+  const root=button.closest('.clock');
+  if(root.dataset.playing==='yes'){
+    cancelAnimationFrame(root.clockFrame);
+    root.dataset.playing='no';
+    button.textContent='▶ Продолжить';
+    return;
+  }
+  const start=Number(root.dataset.start);
+  if(Number(root.dataset.time)===start+60)resetClock(button);
+  const from=Number(root.dataset.time), beginAt=performance.now();
+  root.dataset.playing='yes';
+  button.textContent='Ⅱ Пауза';
+  function tick(now){
+    if(!root.isConnected||root.dataset.playing!=='yes')return;
+    const t=Math.min(start+60,from+Math.max(0,Math.floor((now-beginAt)/150)));
+    if(t!==Number(root.dataset.time))setClock(root,t,true);
+    if(t<start+60)root.clockFrame=requestAnimationFrame(tick);
+    else{root.dataset.playing='no';button.textContent='▶ Ещё раз';tones([523,784])}
+  }
+  root.clockFrame=requestAnimationFrame(tick);
+}
+
+// Зона захвата шире самих стрелок. При наложении внутренний участок
+// двигает часовую стрелку, наружный — минутную.
+function clockPick(time,r,angle){
+  if(r<12)return null;
+  if(r>73)return 'minute';
+  const a=clockAngles(time);
+  const distance=target=>Math.abs(clockWrap(angle-target+180,360)-180);
+  return distance(a.hour)<=distance(a.minute)+6?'hour':'minute';
+}
+function clockDragTime(time,hand,angle,step){
+  const m=clockWrap(time,60);
+  if(hand==='hour'){
+    const hour=Math.round((angle-m/2)/30);
+    return time+60*(clockWrap(hour-Math.floor(time/60)+6,12)-6);
+  }
+  const minute=clockWrap(Math.round(angle/(6*step))*step,60);
+  const difference=clockWrap(minute-m+30,60)-30;
+  // При переносе прямо через центр не перескакиваем на соседний час.
+  return time+(Math.abs(difference)>=25?minute-m:difference);
+}
+function clockGrab(svg,event){
+  const root=svg.closest('.clock');
+  if(!event.isPrimary||event.button!==0||root.classList.contains('finished'))return;
+  const box=svg.getBoundingClientRect();
+  function polar(e){
+    const x=(e.clientX-box.left)/box.width*284-142;
+    const y=(e.clientY-box.top)/box.height*284-142;
+    return {r:Math.hypot(x,y),angle:clockWrap(Math.atan2(x,-y)*180/Math.PI,360)};
+  }
+  const first=polar(event);
+  const hand=clockPick(Number(root.dataset.time),first.r,first.angle);
+  if(!hand||first.r>141)return;
+  event.preventDefault();
+  const id=event.pointerId;
+  svg.setPointerCapture(id);
+  const step=Number(root.dataset.step);
+  function move(e){
+    if(e.pointerId!==id||root.classList.contains('finished'))return;
+    const {r,angle}=polar(e);
+    if(r<15)return;
+    const old=Number(root.dataset.time);
+    const next=clockDragTime(old,hand,angle,step);
+    if(old!==next)setClock(root,next,true);
+  }
+  function finish(e){
+    if(e.pointerId!==id)return;
+    if(e.type==='pointerup')move(e);
+    svg.onpointermove=svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=null;
+    if(svg.hasPointerCapture(id))svg.releasePointerCapture(id);
+  }
+  svg.onpointermove=move;
+  svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=finish;
+}
+function checkClock(){
+  const task=tasks[idx],root=document.querySelector('#main .clock');
+  if(!root||st.done||st.lock||task.type!=='clock')return;
+  const value=Number(root.dataset.time);
+  const now=clockWrap(value);
+  if(now===st.lastClock){
+    document.getElementById('fb').innerHTML='<div class="answer-note" role="status">Сначала подвинь стрелки.</div>';
+    return;
+  }
+  st.lastClock=now;
+  const freeze=()=>{
+    root.classList.add('finished');
+    root.querySelector('.clock-face').setAttribute('aria-label','Часы показывают '+clockText(task.ans));
+  };
+  if(now===task.ans){
+    freeze();
+    win('<div class="clock-status center">На часах '+clockText(now)+'.</div>');
+  }else{
+    miss(clockText(task.ans),()=>{setClock(root,task.ans,true);freeze()});
+  }
+}
+
+function clockLessons(topic){
+  const lesson=(text,action,body)=>`<section class="clock-lesson"><p>${text}</p>${action?'<p class="clock-invite">'+action+'</p>':''}${body}</section>`;
+  const practice=(text,action,start,goal,step=5)=>lesson(text,action,clockWidget(start,{goal,step}));
+  return [
+    {title:'Две стрелки на часах',face:'🐿️',chunks:[
+      practice('Круг с числами — это <b>циферблат</b>. Короткая синяя стрелка — <b class="blue">часовая</b>. Она показывает часы. Длинная красная — <b class="red">минутная</b>. Она показывает минуты.',
+        'Сейчас 3 часа. Потяни синюю стрелку к числу 5 или нажми синюю кнопку «+1» два раза.',180,300),
+      practice('Длинная стрелка на 12 означает <b>0 минут</b>. На часах 5:00. Слева от двух точек видны часы, справа — минуты.',
+        'Передвинь красную стрелку с 12 на 1. Получится 5:05. Это 5 часов 5 минут.',300,305),
+      lesson('Стрелки идут по кругу. Сверху стоит <b>12</b>. Дальше вправо идут 1, 2, 3. Такое движение называют <b>по часовой стрелке</b>. После 12 снова идёт 1.',
+        'Стрелки могут прятаться одна за другой. Тогда синюю бери ближе к середине, а красную — за дальний кончик.',
+        studyQuestion('Длинная стрелка стоит на 12, короткая — на 7. Который час?','7:00|12:07|7:12',
+          'Короткая показывает 7 часов. Длинная на 12 означает, что минут пока ноль.','Сначала посмотри на короткую стрелку.'))
+    ]},
+    {title:'Сколько длится час?',face:'🦉',chunks:[
+      lesson('<b>Час</b> — это 60 минут. За час длинная стрелка проходит целый круг, а короткая доходит до следующего числа.',
+        'Нажми «Показать час». Мы ускорили время. Останови часы на паузу и посмотри, как двигается синяя стрелка.',clockWidget(240,{mode:'demo'})),
+      practice('За одну минуту длинная стрелка идёт от одной маленькой чёрточки до соседней. До большого штриха у следующего числа — <b>5 минут</b>.',
+        'Сейчас 8:00. Нажми красную кнопку «+1» три раза. Посмотри, где остановится стрелка в 8:03.',480,483,1),
+      practice('На циферблате после 12 часов начинается новый круг. Если пройдёт ровно час, минутная стрелка вернётся на то же место.',
+        'Сейчас 12 часов. Покажи, сколько будет через час. Потяни синюю стрелку или нажми синюю кнопку «+1».',0,60)
+    ]},
+    {title:'Считаем минуты пятёрками',face:'🐻',chunks:[
+      practice('Маленькие красные числа по краю показывают минуты. У числа 1 прошло 5 минут, у 2 — 10, у 3 — 15. Каждая следующая пятёрка прибавляет ещё 5 минут.',
+        'Сейчас 4:00. Двигай длинную стрелку вправо от 12, пока не получится 4:10.',240,250),
+      lesson('Короткая стрелка тоже движется. Если она <b>между 4 и 5</b>, четыре часа уже наступили, а пять ещё нет. Сначала назови число, которое она уже прошла.',
+        '',walkthrough(topic)),
+      practice('Пока короткая стрелка идёт от 7 до 8, мы говорим «семь часов» и добавляем минуты.',
+        'Покажи 7 часов 20 минут. Выставь часы синей стрелкой, а минуты — красной.',300,440)
+    ]},
+    {title:'Половина и четверть часа',face:'🦊',chunks:[
+      practice('Половина часа — <b>30 минут</b>. Длинная стрелка проходит полкруга до 6. Короткая оказывается ровно посередине между двумя числами.',
+        'От 3:00 передвинь длинную стрелку по ходу часов к 6. Получится 3:30. Это половина четвёртого.',180,210),
+      practice('Если разделить круг на четыре равные части, одна часть — <b>четверть часа</b>. Это 15 минут. От 12 до 3 проходит как раз четверть часа.',
+        'Сейчас 2:00. Покажи 2:15. Веди длинную стрелку от 12 к 3.',120,135),
+      practice('Когда длинная стрелка на 9, прошло <b>45 минут</b>. До нового часа осталось ещё 15 минут. Короткая стрелка уже близко к следующему числу.',
+        'Сейчас 6:30. Передвинь длинную стрелку с 6 на 9. Посмотри, почему на часах 6:45, хотя синяя почти у 7.',390,405)
+    ]},
+    {title:'Узнаём время сами',face:'🐰',chunks:[
+      lesson('Сначала найди короткую стрелку. Какое число она уже прошла? Теперь посчитай минуты от 12 пятёрками.',
+        '',clockFace(565,false,true)+studyQuestion('Который час на этих часах?','9:25|10:25|9:05',
+          'Короткая стрелка прошла 9. Длинная у 5, значит, прошло 5, 10, 15, 20, 25 минут.','Длинная стрелка показывает минуты. От 12 до 1 проходят 5 минут.')),
+      practice('Маша начала читать в 11:55. Она читала 5 минут. Когда длинная стрелка доходит до 12, начинается новый час.',
+        'Покажи, во сколько Маша закончила читать. Передвинь длинную стрелку вперёд на 5 минут.',715,0),
+      practice('Сейчас 12:50. Через 15 минут Пушинка встретится с друзьями. Двигай длинную стрелку вперёд по 5 минут. Короткая перейдёт за 1.',
+        'Покажи на часах время встречи. Сколько будет через 15 минут?',50,65),
+      lesson('Попробуй поставить время, когда ты просыпаешься или ложишься спать. На этих часах можно двигать обе стрелки.',
+        'В игре подсказок с цифрами по краю уже не будет. Считай большие деления по 5 минут, а маленькие — по одной.',clockWidget(420,{scale:false}))
+    ]}
+  ];
+}
+
+function clockExplanation(target){
+  const h=clockHour(target), m=target%60, next=h%12+1;
+  const hour=m===0?'Короткая стрелка у числа '+h+'.':
+    m===30?'Короткая стрелка посередине между '+h+' и '+next+'.':
+    'Короткая стрелка уже прошла '+h+', но ещё не дошла до '+next+'.';
+  const minute=m===0?'Длинная стрелка на 12. Сейчас ровно '+clockHours(h)+'.':
+    m%5===0?'Длинная стрелка у числа '+m/5+'. Считаем от 12 по пять минут. '+seq(m/5).map(k=>k*5).join(', ')+'.':
+    'Длинная стрелка прошла от 12 столько маленьких делений, сколько минут прошло. Их '+m+'.';
+  return hour+' '+minute;
+}
+function clockBank(){
+  const bank=[];
+  function add(group,start,target,prompt,ask,reason=''){
+    const time=clockWrap(target);
+    bank.push({group,start:clockWrap(start),target:time,answer:clockText(time),prompt,ask,
+      fact:'clock-'+time,why:(reason?reason+' ':'')+clockExplanation(time)});
+  }
+  function later(group,start,delay,action,ask){
+    const target=clockWrap(start+delay);
+    const length=delay===60?'час':clockMinutes(delay);
+    const reason=delay===60?'Через час короткая стрелка переходит к следующему числу. Минуты остаются теми же.':
+      delay===30?'За полчаса длинная стрелка проходит половину круга.':
+      'От '+clockText(start)+' идём вперёд по 5 минут. '+seq(delay/5).map(k=>clockText(start+k*5)).join(' → ')+'.';
+    add(group,start,target,'Сейчас '+clockText(start)+'. Через '+length+' '+action+'.',ask,reason);
+  }
+  for(let h=1;h<=12;h++){
+    const base=h*60;
+    const hour=clockHours(h);
+    add('hour',h===12?180:0,base,'Друзья придут к Пушинке ровно в '+hour+'.',
+      'Куда должны смотреть стрелки? Покажи время встречи.');
+    add('onTime',base-120,base,'Концерт начнётся ровно в '+hour+'.',
+      'Как покажут это время часы в зале? Поставь стрелки.');
+    later('laterHour',base,60,'прозвенит звонок','Во сколько прозвенит звонок? Установи стрелки.');
+    add('half',base,base+30,'Спектакль начнётся в '+hour+' 30 минут.',
+      'Как будут стоять стрелки в начале спектакля? Покажи на часах.');
+    later('halfLater',base,30,'зайчик выйдет на прогулку','Во сколько зайчик выйдет гулять? Покажи на часах.');
+    add('quarter',base-60,base+15,'Медвежонок начнёт читать в '+hour+' 15 минут.',
+      'Как покажут это время часы? Установи обе стрелки.');
+    add('threeQuarter',base+30,base+45,'Мультфильм начнётся в '+hour+' 45 минут.',
+      'Где будут стрелки в начале мультфильма? Покажи на часах.');
+    for(const m of [5,10,20,25,35,40,50,55]){
+      if(m<30)add('fives',base-120,base+m,'На билете написано, что поезд отправится в '+clockText(base+m)+'.',
+        'Какое время покажут часы на вокзале? Поставь стрелки.');
+      else add('lateMinutes',base+30,base+m,'Белочка начнёт рисовать в '+hour+' '+clockMinutes(m)+'.',
+        'Где будут стрелки в это время? Покажи на часах.');
+    }
+    for(const m of [1,2,3,4,6,7,8,9]){
+      add('minutes',base,base+m,'Электронные часы показывают '+clockText(base+m)+'.',
+        'Как показать это же время стрелками? Поставь их точно до минуты.');
+    }
+    later('laterFive',base+55,5,'пирог будет готов','Во сколько будет готов пирог? Покажи на часах.');
+    later('laterQuarter',base+50,15,'начнётся игра','Во сколько начнётся игра? Покажи время на часах.');
+  }
+  return bank;
+}
+function clockTask(row){
+  const {start,target,ask,prompt,why}=row;
+  const step=target%5===0?5:1;
+  const widget=clockWidget(start,{mode:'game',scale:false,step});
+  return {type:'clock',exerciseId:prompt,finalAnswerOnly:true,q:ask,face:'🐿️',ans:target,start,
+    html:`<div class="p-problem clock-instruction"><div class="p-condition">${esc(prompt)}</div>
+      <div class="p-question"><span aria-hidden="true">🐿️</span><strong>${esc(ask)}</strong></div></div>${widget}`,
+    exp:()=>'<div class="explain"><p>'+esc(prompt)+'</p><p>'+esc(why)+'</p></div>'};
 }
 
 /* Деление во 2-м классе. За один ход забираем из запаса d орехов.
@@ -2701,6 +3151,7 @@ function mathBank(code){
         }
       }
       break;
+    case '1-math-3': return clockBank();
     case '2-math-3': return divisionBank();
     case '3-math-1':
       pairs(seq(8,2),seq(8,2),(a,b)=>add(a*b+' : '+a,b,'Сколько раз взять '+a+', чтобы получить '+a*b+'? Проверим умножением. '+b+' × '+a+' = '+a*b+'.'));
@@ -3138,6 +3589,7 @@ function guidedTopic(icon,name,sub,rule,example,examples){
 }
 /* Маленькие шаги можно открывать отдельно и повторять в своём темпе. */
 const walkData={
+ '1-math-3':'Короткая стрелка между 4 и 5. Длинная на 2. Который час?|Сначала узнай часы|Короткая уже прошла 4, но ещё не дошла до 5. Значит, сейчас 4 часа с минутами.|Теперь посчитай минуты|Начни с 12. До 1 прошло 5 минут. До 2 ещё 5 минут. Всего 10 минут.|Соедини часы и минуты|Получилось 4 часа 10 минут. Запишем это время так — 4:10.',
  '1-math-1':'4 + 3 = ?|Покажи четыре|🍎🍎🍎🍎<br>Это яблоки, которые уже были.|Прибавь одно|🍎🍎🍎🍎 🍏<br>После четырёх назови пять.|Добавь ещё два|🍎🍎🍎🍎 🍏🍏🍏<br>Шесть, семь! Значит, 4 + 3 = 7.',
  '1-math-2':'?　8　?|Найди соседа слева|Сделай один шаг назад от 8. Скажи «семь».|Найди соседа справа|Вернись к 8 и сделай один шаг вперёд. Назови 9.|Проверь по порядку|7 → 8 → 9. Между соседями нет пропущенных чисел.',
  '1-rus-1':'🐘 СЛ_Н|Назови животное|Это слон. Произнеси слово медленно.|Протяни гласный|Сло-о-он. Слышишь [о] между [л] и [н]?|Верни букву|СЛ<b>О</b>Н. Прочитай целиком и проверь по картинке.',
