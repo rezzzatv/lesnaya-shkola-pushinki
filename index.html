@@ -494,6 +494,137 @@
   .p-frac:last-child{color:#235a3e;background:#e1f3dc}
   .p-frac span:first-child{border-bottom:2px solid currentColor}
   summary:focus-visible{outline:3px solid #2655b6;border-radius:10px}
+  /* Дробные выражения. Длинная черта отделяет два целых выражения. */
+  .fx{--up:#17549a;--down:#984207;color:#233f39;font-size:clamp(17px,2.4vw,21px);line-height:1.42}
+  .fx p{margin:6px 0 12px}
+  .fx .up{color:var(--up);font-weight:bold}
+  .fx .down{color:var(--down);font-weight:bold}
+  .fx-math,.fx-item,.fx-slot.filled{font-family:Cambria,"Times New Roman",serif;font-variant-numeric:lining-nums;font-weight:600}
+  .fx-math{display:flex;align-items:center;justify-content:center;gap:.32em;flex-wrap:wrap;font-size:clamp(24px,4.2vw,34px);line-height:1.2;padding:10px 0}
+  .fx-frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.16;white-space:nowrap;align-items:center}
+  .fx-frac>span{display:block;padding:.1em .33em}
+  .fx-frac>span:first-child{border-bottom:2px solid currentColor}
+  .fx-frac.major>span:first-child{border-bottom:4px solid #264756}
+  .fx-frac.major>span{padding:.17em .44em}
+  .fx-step,.fx-given{background:#f3f8f2;border-radius:20px;padding:12px clamp(10px,2vw,18px);margin:8px 0 10px}
+  .fx-given{background:#f2f7fc}
+  .fx-question{background:#fff3cc;color:#643806;font-weight:700;border-radius:15px;padding:10px 14px;margin:6px 0 10px}
+  .fx-row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .fx-pool{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px auto}
+  .fx-item,.fx-slot,.fx-tool{cursor:pointer;min-height:46px;color:#234269;border-radius:14px;border:2px solid #a2bad6;background:white}
+  .fx-item{display:flex;justify-content:center;align-items:center;gap:7px;min-width:62px;padding:6px 13px 6px 9px;
+    background:#fffaf0;color:#573a0a;border-color:#e2af4d;box-shadow:0 3px #dca642;font-size:clamp(22px,3.8vw,30px);touch-action:none;cursor:grab}
+  .fx-item::before{content:"";height:21px;width:9px;background:radial-gradient(circle,#ad7d32 1.3px,transparent 1.7px) 0 0/5px 7px}
+  .fx-item[aria-pressed=true]{background:#ffdf80;outline:3px solid #81510b;outline-offset:2px}
+  .fx-item:disabled{opacity:.42;cursor:default;box-shadow:none}
+  .fx-ghost{position:fixed;pointer-events:none;z-index:500;transform:translate(-50%,-55%) rotate(-3deg);box-shadow:0 4px 18px #3d332352}
+  .fx-sockets{display:inline-grid;gap:6px;min-width:min(53vw,205px);align-items:stretch}
+  .fx-sockets::before{content:"";grid-row:2;height:4px;background:#243f52;border-radius:5px}
+  .fx-slot{display:flex;align-items:center;justify-content:center;font:700 clamp(16px,2.5vw,19px) "Segoe UI",sans-serif;min-height:49px;line-height:1.2;padding:4px 8px;border-style:dashed}
+  .fx-slot:first-child{grid-row:1;color:#154e8f;background:#e4f2ff;border-color:#679ad5}
+  .fx-slot:last-child{grid-row:3;color:#8e4007;background:#fff0d9;border-color:#d99448}
+  .fx-slot.filled{font-size:clamp(23px,3.6vw,29px);border-style:solid}
+  .fx-slot.over{box-shadow:0 0 0 4px #64b985;border-color:#2d8159}
+  .fx-slot:disabled{opacity:1;cursor:default}
+  .fx-work{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:12px auto}
+  .fx-work .fx-math{padding:0}
+  .fx-help{color:#55645e;text-align:center;font-size:clamp(15px,2.1vw,17px);margin:7px auto;line-height:1.35}
+  .fx-tool{font:inherit;font-weight:bold;font-size:clamp(16px,2.4vw,19px);padding:8px 14px;border-color:#afcbd9;background:#f7fcff}
+  .fx-tool[aria-pressed=true],.fx-tool.primary{color:white;background:#225e51;border-color:#225e51}
+  .fx-tool:disabled{opacity:.48;cursor:default}
+  .fx-feedback:not(:empty){border-radius:14px;color:#753d0f;background:#fff2da;padding:10px 12px;margin:10px auto}
+  .fx-feedback.good{background:#e2f5d9;color:#1c5233}
+  .fx-feedback .fx-math,.explain .fx-math{font-size:clamp(22px,3.6vw,28px)}
+  .fx-board.done :is(.fx-help,.fx-pool){display:none}
+  .fx-result{font-weight:bold;text-align:center;background:#e0f3db;border-radius:12px;padding:10px;color:#225236}
+  .fx-math .fx-var{display:inline-block;color:#8f379d;background:#f6e8ff;border-radius:8px;min-width:1.28em;padding:0 .12em}
+  .fx-math .fx-var.solved{background:#d7f4df;color:#145a34}
+  .fx-cross{text-align:center}
+  .fx-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 auto 10px;
+    background:#e9f1f5;border-radius:17px;max-width:480px}
+  .fx-switch button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:53px;
+    background:transparent;border:0;border-radius:13px;font:700 clamp(15px,2.4vw,19px) "Segoe UI",sans-serif;
+    color:#2f5263;padding:3px;cursor:pointer}
+  .fx-switch button[aria-pressed=true]{background:#205f55;color:white;box-shadow:0 2px 3px #153d3933}
+  .fx-switch button:disabled{cursor:default}
+  .fx-switch .fx-frac{font:700 19px/1 Cambria,Georgia,serif}
+  .fx-switch .fx-frac>span{padding:1px 5px}
+  .fx-switch button[aria-pressed=true] b{color:#ffe49b}
+  .fx-switch .fx-place{width:9px;height:7px;background:currentColor;opacity:.5;display:inline-block;border-radius:2px;vertical-align:middle}
+  .fx-cross .fx-question{padding:8px 10px;display:grid;align-items:center;min-height:3.85em}
+  .fx-diagram{position:relative;display:grid;grid-template-columns:30% 40% 30%;grid-template-rows:1fr 1fr;
+    place-items:center;width:min(100%,320px);height:154px;margin:0 auto;font:700 32px Cambria,Georgia,serif}
+  .fx-diagram::before,.fx-diagram::after{content:"";position:absolute;top:calc(50% - 2px);width:29%;height:4px;background:#243f52;border-radius:5px}
+  .fx-diagram::before{left:.5%}.fx-diagram::after{right:.5%}
+  .fx-diagram svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .fx-diagram path{fill:none;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  .fx-diagram .equals{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#284736;
+    background:#f3f8f2;width:38px;line-height:34px;border-radius:50%}
+  .fx-node{font:inherit;position:relative;min-width:56px;height:53px;padding:2px 6px;border-radius:14px;
+    background:white;border:2px solid #91b4ca;color:#223a40;cursor:pointer;box-shadow:0 3px #a5bfd2}
+  .fx-node:disabled{opacity:1;cursor:default;box-shadow:none}
+  .fx-node.blue,.fx-product .blue{background:#deefff;color:#124c90;border-color:#528dca}
+  .fx-node.amber,.fx-product .amber{background:#ffead3;color:#8b3c05;border-color:#dc8b37}
+  .fx-product{display:flex;align-items:center;justify-content:center;gap:6px;min-height:55px;margin:4px auto;
+    font:700 clamp(24px,5vw,30px) Cambria,Georgia,serif}
+  .fx-product b{display:inline-grid;place-items:center;min-width:1.52em;min-height:1.6em;border:2px solid transparent;border-radius:11px}
+  .fx-product b.empty{border:2px dashed #acc5c8;color:#55747c;background:#fff}
+  .fx-cross .fx-math{padding:5px 0}
+  .fx-cross .fx-math [data-move]{display:inline-block}
+  .fx-cross [data-move="product"]{color:#8b3c05}
+  .fx-cross [data-move="factor"]{color:#124c90}
+  .fx-cross .fx-tool{min-height:44px}
+  .fx-cross .fx-result{margin-bottom:8px}
+  .fx-cross .fx-warn{color:#943d09}
+  .fx-cross .fx-row{margin-top:8px}
+  .fx-cross .fx-step{padding:6px 9px}
+  .fx-node:not(:disabled):hover{background:#fff3cc}
+  .fx-answer-x{font:700 28px Cambria,Georgia,serif;color:#782b86}
+  .fx-sum-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .fx-sum-tabs .fx-tool{font-size:clamp(14px,2.4vw,18px);padding:5px 2px}
+  .fx-sum-line .fx-math,.fx-sum .fx-math,.fx-sum-work .fx-math{gap:.23em;font-size:clamp(21px,6.35vw,30px)}
+  .fx-sum-line .fx-frac>span,.fx-sum .fx-frac>span,.fx-sum-work .fx-frac>span{padding:.1em .23em}
+  .fx-sum-group{display:inline-flex;align-items:center;gap:.22em}
+  .fx-sum-group.focus{background:#ffdf8a;color:#563311;border-radius:12px;padding:3px}
+  .fx-sum .fx-given{margin:5px 0;padding:5px}
+  .fx-sum-work{text-align:center}
+  .fx-feature{background:#f1f8e9;color:#224e38;border:2px solid #bfdbab;border-radius:20px;margin-top:12px;padding:12px}
+  .fx-feature h2{font-size:clamp(20px,3vw,25px);margin:0}
+  .fx-feature .fx-tool{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.15}
+  .fx-feature .fx-math{padding:7px 0}
+  .card:has(.fx-feature) .story{display:none}
+  .card:has(.fx-feature) .big{margin:8px 0}
+  .card:has(.fx-feature) .menu{margin-top:7px}
+  .card:has(.fx-feature) .mi{font-size:40px}
+  .card:has(.fx-feature) .mt{font-size:clamp(22px,3.8vw,30px)}
+  .card:has(.fx-feature) .mcard{padding:10px}
+  @media(max-width:520px){
+    .card:has(.fx-feature) .mcard{display:grid;grid-template-columns:52px 1fr;text-align:left;gap:2px}
+    .card:has(.fx-feature) .mi{grid-row:span 2}
+    .fx-feature{padding:9px 5px}
+    .fx-feature .fx-tool{flex:1;font-size:15px}
+  }
+  .fx .p-answer input{width:9em}
+  .pad.fx-pad{grid-template-columns:repeat(4,1fr);max-width:410px;gap:9px}
+  .pad.fx-pad .btn{min-height:44px;font-size:clamp(21px,3.2vw,27px);padding:6px 2px}
+  .pad.fx-pad .go{grid-column:span 2;font-size:clamp(16px,2.4vw,20px)}
+  .pad.fx-pad [data-k=" "]{font-size:clamp(15px,2.4vw,19px)}
+  .pad.fx-pad :is([data-k=" "],[data-k="/"],[data-k=","]){background:#fff1cf;color:#6b490a;box-shadow:0 5px #e0bc79}
+  .card:has(.fx) .chunk.fresh{animation:none}
+  .card:has(.fx) .slide{justify-content:flex-start}
+  .card:has(.fx) .tnav{padding-top:12px}
+  @media(max-width:440px){
+    .fx-work,.fx-pool,.fx-row{gap:7px}
+    .fx-step,.fx-given{padding:9px}
+    .fx-item{min-width:51px;padding:5px 9px 5px 6px}
+    .fx-tool{padding:6px 9px}
+    .fx-math{gap:.23em}
+    .fx-diagram{height:134px;font-size:27px}
+    .fx-node{min-width:49px;height:47px}
+    .fx-switch button{font-size:clamp(13px,4.2vw,16px);gap:4px}
+    .fx-product{gap:4px}
+    .pad.fx-pad{gap:8px}
+  }
   /* Часы. Цвета и длина стрелок совпадают с обозначениями на кнопках. */
   .clock,.clock-lesson{--hour:#1958ae;--minute:#c53829}
   .clock{width:100%;margin:auto;text-align:center;line-height:1.28}
@@ -587,9 +718,271 @@
     .learn-option{font-size:16px;padding:10px 5px}
     .tf .btn{min-width:0;flex:1}
   }
+  /* Два пейзажа используют общий рисунок и собственные палитры. */
+  #scenery{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1;
+    background:radial-gradient(ellipse at 13% 23%,var(--glow),transparent 25%),linear-gradient(180deg,var(--sky-top),var(--sky-low) 59%,var(--ridge))}
+  #scenery::before{content:"";position:absolute;top:17%;left:10%;width:clamp(54px,7vw,114px);aspect-ratio:1;border-radius:50%;
+    background:#fff1b1;box-shadow:0 0 30px 12px #fff3a65c}
+  #scenery svg{position:relative;display:block}
+  body:is([data-scene="night"],[data-scene="forest"]){isolation:isolate;background:var(--sky-top)}
+  body:is([data-scene="night"],[data-scene="forest"]) #scenery{display:block}
+  body[data-scene="night"]{
+    --sky-top:#101939;--sky-low:#535e9e;--glow:#697cba80;--ridge:#394d84;
+    --pine-far:#293d70;--pine-mid:#192d54;--pine-near:#102241;--pine-front:#091832;--sprig:#234674;
+    --panel:color-mix(in srgb,#101b32,#344d70 var(--light));--panel-ink:#f4f6ff;--muted-ink:#c3d2e8;
+    --divider:#526987;--choice:#304c68;--accent:#92dfc5;--accent-ink:#12392c;--gear-edge:#0c1a34;
+    --paper:color-mix(in srgb,#101b30,#344e70 var(--light));
+  }
+  body[data-scene="night"] #scenery{filter:brightness(var(--glow-level))}
+  body[data-scene="night"] #scenery::before{mask-image:radial-gradient(circle at 73% 27%,transparent 49%,black 50%);background:#fff5cb}
+  body[data-scene="night"] .woods-only,body[data-scene="forest"] .night-only{display:none}
+  body[data-scene="forest"]{
+    --sky-top:color-mix(in srgb,#a8dcca,#ffa249 var(--heat));
+    --sky-low:color-mix(in srgb,#fff9cf,#ffe794 var(--heat));--glow:#fffae8c9;
+    --ridge:color-mix(in srgb,#90bc84,#d59645 var(--heat));--leaf:color-mix(in srgb,#447f51,#ae5722 var(--heat));
+    --pine-far:color-mix(in srgb,#62a17a,#b57236 var(--heat));
+    --pine-mid:color-mix(in srgb,#3e805f,#815229 var(--heat));
+    --pine-near:color-mix(in srgb,#205847,#5d441c var(--heat));
+    --pine-front:color-mix(in srgb,#133e35,#3c3017 var(--heat));--sprig:color-mix(in srgb,#479976,#ae701f var(--heat));
+    --panel:#fff8e6;--panel-ink:#473820;--muted-ink:#766344;--choice:#f6e8c9;--gear-edge:#ce9c51;
+    --divider:#e3cc99;--accent:#396341;
+    --paper:color-mix(in srgb,#f9fff0,#fff0cf var(--heat));
+  }
+  body[data-scene="forest"] :is(.catalog,.card){background:var(--paper);box-shadow:0 6px #b88648,0 12px 30px #42291b36}
+  body[data-scene="forest"] :is(.prog,.home,.nutcount,.snd){background:#fff5d8;box-shadow:0 3px #c48e4d}
+  body[data-scene="forest"] .catalog .school-banner{background-blend-mode:multiply;background-color:color-mix(in srgb,#fff,#ffdc9b var(--heat))}
+  body[data-scene="forest"] .catalog button:disabled{background:#efe4cb;box-shadow:0 4px #d4bd94;color:#64553e}
+  body[data-scene="forest"] :is(.school-level h3,.catalog h2,.crumbs){color:#5d431e}
+  body[data-scene="night"] :is(.catalog,.card){background:var(--paper);box-shadow:0 6px #0e1c36,0 14px 36px #0711255c}
+  body[data-scene="night"] :is(.catalog,.card.center.fit){color:var(--panel-ink)}
+  body[data-scene="night"] .card.center.fit h1{color:#ffdc91}
+  body[data-scene="night"] .school-banner{background-blend-mode:multiply;background-color:#bcccef}
+  body[data-scene="night"] .catalog button:disabled{background:#32435b;box-shadow:0 4px #14233a;color:#c1cede}
+  body[data-scene="night"] :is(.school-level h3,.crumbs,.crumbs a,.lesson-count,.num-label,.legend){color:#c1defd}
+  body[data-scene="night"] .school-level h3::after{background:#66819e}
+  body[data-scene="night"] .topic-heading{border-color:#516984}
+  body[data-scene="night"] :is(.prog,.nutcount,.home,.snd,.profile){background:var(--panel);color:#fff3ce;box-shadow:0 3px #0d1832}
+  body[data-scene="night"] :is(.praise,.learn-fb.good){color:#94edb2}
+  body[data-scene="night"] :is(.answer-note,.learn-fb,.soft){color:#ffcb8d}
+  body[data-scene="night"] .answer-reveal{color:#b4d8ff}
+  body[data-scene="night"] :is(.overlay .card,.pop){background:#e2ebfb}
+  body[data-scene="night"] .overlay :is(.answer-reveal,.soft){color:#284b83}
+  body[data-scene="night"] :is(.chunk,#main:not(:empty),#stepsBox:not(:empty)){
+    background:color-mix(in srgb,#c3d1e4,#edf4ff var(--light));border-radius:18px;padding:10px;color:#152944
+  }
+  body[data-scene="night"] #stepsBox:not(:empty){margin-top:8px}
+  body[data-scene="night"] .chunk :is(.learn-fb,.legend){color:#844120}
+  body[data-scene="night"] .chunk .learn-fb.good{color:#155a39}
+  body[data-scene="night"] .card .bubble{background:#e3eaf9;border-color:#94b1d1;color:#233857}
+  body[data-scene="night"] .card .fx-step,body[data-scene="night"] .fx-diagram .equals{background:#c9daec}
+  body[data-scene="night"] .fx-given{background:#e4edfa}
+  body[data-scene="night"] .fx-switch{background:#c3d2e4}
+  body[data-scene="night"] .fx-question{background:#f9e4b7}
+  body[data-scene="night"] #ctl .pad .btn:not(.go,.del){background:#415b86;box-shadow:0 4px #11213c;color:#f5f7ff}
+  body[data-scene="night"] .card .sdots span:not(.on){background:#556984}
+  @media(max-width:600px){
+    body[data-scene="night"] :is(.chunk,#main:not(:empty),#stepsBox:not(:empty)){padding:5px}
+    #scenery svg{width:195%;max-width:none}
+    #scenery::before{left:6%;top:1%;width:46px}
+    body:has(.top) #scenery::before{left:43%;top:6px;width:40px}
+    body:has(.top .prog) #scenery::before{display:none}
+  }
+  /* Постоянная кнопка и панель настроек */
+  :root{
+    --corner-top:calc(14px + env(safe-area-inset-top,0px));
+    --corner-right:calc(16px + env(safe-area-inset-right,0px));
+    --gear-size:48px;
+    --panel:#fffefa;--panel-ink:#21483b;--muted-ink:#50695f;
+    --divider:#dfe9df;--accent:#217451;--accent-ink:#fff;
+    --choice:#eef5e9;--gear-edge:#b2cfae;
+  }
+  html{scroll-padding-top:calc(var(--corner-top) + var(--gear-size) + 10px)}
+  #settings-button,#settings{font:600 16px/1.3 "Segoe UI",sans-serif;color:var(--panel-ink);background:var(--panel)}
+  #settings-button{
+    position:fixed;top:var(--corner-top);right:var(--corner-right);z-index:600;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-width:var(--gear-size);height:var(--gear-size);padding:0 16px 0 11px;
+    border:1px solid var(--divider);border-radius:26px;cursor:pointer;
+    box-shadow:0 3px 0 var(--gear-edge),0 6px 16px #132f3428;
+  }
+  #settings-button svg{transition:transform .28s}
+  #settings-button:hover svg,body:has(#settings[open]) #settings-button svg{transform:rotate(45deg)}
+  #settings-button:active{transform:translateY(2px)}
+  #settings-button:focus-visible,#settings :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  #settings{
+    position:fixed;inset:auto var(--corner-right) auto auto;top:calc(var(--corner-top) + var(--gear-size) + 12px);
+    width:min(366px,calc(100% - 2 * var(--corner-right)));margin:0;padding:0;
+    max-width:none;max-height:calc(100dvh - var(--corner-top) - var(--gear-size) - 25px - env(safe-area-inset-bottom,0px));
+    overflow:auto;overscroll-behavior:contain;border:1px solid var(--divider);
+    box-shadow:0 18px 56px #0e253948,0 3px 8px #18312d1a;border-radius:23px;
+  }
+  #settings::backdrop{background:#0d20321a}
+  #settings[open]{transform-origin:top right;animation:open-prefs .16s ease-out}
+  @keyframes open-prefs{from{transform:translateY(-5px) scale(.97);opacity:0}}
+  .settings-content{padding:16px 20px 20px}
+  #settings button{font:inherit;cursor:pointer;border:none}
+  .settings-head,.sound-option,.adjustment>span,.adjustment small{display:flex;align-items:center;justify-content:space-between}
+  #settings-title{font:700 23px/1.2 "Segoe UI",sans-serif;margin:0}
+  #settings .settings-close{font:400 27px/1 "Segoe UI",sans-serif;border-radius:50%;background:var(--choice);color:var(--panel-ink);width:38px;height:38px;padding:0 0 4px}
+  .sound-option{padding:15px 0;margin:13px 0;border-block:1px solid var(--divider);cursor:pointer;gap:9px}
+  .sound-option>span:first-child,.scene-options legend,.adjustment>span{font-size:17px;font-weight:700}
+  #sound-status,.adjustment output,.adjustment small{font-size:14px;color:var(--muted-ink);font-weight:500}
+  #sound-status{margin-left:auto}
+  #sound-switch{appearance:none;cursor:pointer;width:53px;height:30px;border-radius:18px;background:#85938f;margin:0;padding:4px;transition:background .15s}
+  #sound-switch:checked{background:var(--accent)}
+  #sound-switch::after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .18s}
+  #sound-switch:checked::after{transform:translateX(23px)}
+  .scene-options{border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0;margin:0;padding:0}
+  .scene-options legend{margin:0 0 10px;padding:0}
+  .scene-options label{position:relative;text-align:center;border-radius:15px;cursor:pointer;padding:4px 4px 7px;font-size:15px;border:2px solid var(--divider)}
+  .scene-options input{position:absolute;width:100%;height:100%;opacity:0;inset:0;cursor:pointer;margin:0;z-index:1}
+  .scene-options label:has(:checked){background:var(--choice);border-color:var(--accent)}
+  .scene-options label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+  .scene-options label:has(:checked)::after{content:'✓';position:absolute;top:6px;right:6px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:bold 14px/21px "Segoe UI",sans-serif;width:21px;box-shadow:0 1px 3px #0002}
+  .sample{display:block;position:relative;margin:0 0 4px;height:60px;border-radius:10px;overflow:hidden;
+    --slope:#6cae67;--pine:#237556;background:radial-gradient(circle at 30% 31%,#fff5b4 0 10px,transparent 11px),linear-gradient(#8ed4ff,#effddc)}
+  .sample.night{--slope:#324982;--pine:#142752;
+    background:radial-gradient(circle at 34% 24%,#21336c 0 9px,transparent 10px),radial-gradient(circle at 29% 30%,#ffedab 0 10px,transparent 11px),
+      radial-gradient(circle at 65% 18%,#fff 1px,transparent 2px),radial-gradient(circle at 12% 58%,#fff 1px,transparent 2px),linear-gradient(#182958,#5b69ac)}
+  .sample.forest{--slope:#d39240;--pine:#435c33;background:radial-gradient(circle at 34% 36%,#fff3b9 0 11px,transparent 12px),linear-gradient(#ffad5c,#ffecae)}
+  .sample::before,.sample::after{content:"";position:absolute;inset:45% -15% -50%;border-radius:50%;background:var(--slope);transform:rotate(10deg)}
+  .sample::after{inset:68% -10% -30%;background:var(--pine);transform:rotate(-10deg)}
+  .sample i{position:absolute;right:4%;bottom:3%;width:48%;height:72%;background:var(--pine);clip-path:polygon(5% 90%,16% 67%,9% 67%,25% 35%,37% 62%,54% 37%,43% 37%,65% 0,87% 37%,77% 37%,100% 73%,90% 73%,100% 100%,0 100%)}
+  .adjustment:not([hidden]){display:block;margin-top:16px}
+  .adjustment input{width:100%;height:30px;appearance:none;display:block;margin:4px 0 0;cursor:pointer;background:transparent}
+  .adjustment input::-webkit-slider-runnable-track{height:9px;border-radius:8px;background:var(--track)}
+  .adjustment input::-webkit-slider-thumb{appearance:none;height:23px;width:23px;border:3px solid var(--accent);background:white;border-radius:50%;margin-top:-7px;box-shadow:0 1px 4px #0003}
+  .adjustment input::-moz-range-track{height:9px;border-radius:8px;background:var(--track)}
+  .adjustment input::-moz-range-thumb{height:18px;width:18px;border:3px solid var(--accent);background:#fff;border-radius:50%}
+  #night-control{--track:linear-gradient(90deg,#0b1638,#6884c5,#f7e5a1)}
+  #forest-control{--track:linear-gradient(90deg,#549c87,#dcc872,#e77a2f)}
+  #settings .settings-done{margin-top:19px;width:100%;padding:12px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-size:17px}
+  @media(max-width:1210px){
+    #settings-button{padding:0}
+    #settings-button span{display:none}
+  }
+  @media(max-width:990px){
+    :root{--gear-size:43px;--corner-top:calc(7px + env(safe-area-inset-top,0px));--corner-right:calc(9px + env(safe-area-inset-right,0px))}
+    #app:not(:has(>.top)){padding-top:calc(var(--corner-top) + var(--gear-size) + 11px)}
+    #app>.top{min-height:var(--gear-size);padding-right:calc(var(--corner-right) + var(--gear-size) + 4px)}
+    .overlay{padding-top:calc(var(--gear-size) + var(--corner-top) + 8px)}
+    .overlay .pop{max-height:calc(100dvh - var(--gear-size) - var(--corner-top) - 24px)}
+  }
+  @media(max-width:420px){
+    .top .snd{display:none}
+    .top .prog{white-space:nowrap;font-size:16px;padding:4px 6px}
+    .settings-content{padding:14px}
+    .scene-options{gap:5px}
+    .scene-options label{font-size:14px}
+  }
+  @media(max-width:370px){
+    .top{gap:4px}
+    .top .prog,.top .nutcount,.top .home{font-size:14px;padding:6px}
+  }
+  @media(max-height:500px) and (min-width:520px){
+    #settings{top:8px;right:calc(var(--corner-right) + var(--gear-size) + 10px);width:min(366px,calc(100% - 2 * var(--corner-right) - var(--gear-size) - 12px));max-height:calc(100dvh - 16px)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #settings[open]{animation:none}
+    #settings-button svg,#sound-switch::after{transition:none}
+  }
 </style>
 </head>
 <body>
+<!-- Фон и настройки остаются на месте при смене экранов школы. -->
+<div id="scenery" aria-hidden="true">
+  <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <defs>
+      <path id="pine" d="M0 0L-24 56L-12 52L-38 96L-20 90L-50 144L-27 136L-62 197L-32 188L-70 249L-8 234V270H8V234L70 249L32 188L62 197L27 136L50 144L20 90L38 96L12 52L24 56Z"/>
+      <g id="grove">
+        <use href="#pine" transform="translate(0 44) scale(.72)"/>
+        <use href="#pine" transform="translate(57 63) scale(.59)"/>
+        <use href="#pine" transform="translate(114 8) scale(.95)"/>
+        <use href="#pine" transform="translate(184 48) scale(.61)"/>
+        <use href="#pine" transform="translate(237 27) scale(.77)"/>
+      </g>
+      <g id="frond">
+        <path d="M0 0Q42 29 58 110" stroke="currentColor" stroke-width="4" fill="none"/>
+        <path d="M19 18Q44-8 76 16Q48 33 19 18M34 38Q3 39 7 11Q28 9 34 38M42 54Q59 23 89 40Q74 58 42 54M52 78Q16 78 14 46Q39 45 52 78M57 94Q59 55 95 59Q83 87 57 94M56 93Q73 103 65 134Q45 125 56 93"/>
+      </g>
+      <g id="tree-edge">
+        <use href="#grove" transform="translate(0 523) scale(1.38)" fill="var(--pine-mid)"/>
+        <use href="#pine" transform="translate(194 576) scale(1.35)" fill="var(--pine-near)"/>
+        <use href="#pine" transform="translate(35 338) scale(2.06)" fill="var(--pine-near)"/>
+        <use href="#pine" transform="translate(-32 419) scale(1.9)" fill="var(--pine-front)"/>
+        <path d="M0 766Q119 825 200 829T510 900H0Z" fill="var(--pine-front)"/>
+        <g fill="currentColor" color="var(--sprig)">
+          <use href="#frond" transform="translate(125 918) rotate(151) scale(1.25)"/>
+          <use href="#frond" transform="translate(210 919) rotate(-160) scale(.77)"/>
+          <use href="#frond" transform="translate(18 915) rotate(-163) scale(1.1)"/>
+        </g>
+      </g>
+      <pattern id="stars" width="302" height="237" patternUnits="userSpaceOnUse" fill="#fff5c3">
+        <circle cx="24" cy="27" r="1.8"/><circle cx="135" cy="45" r="1.2"/><circle cx="268" cy="129" r="2"/>
+        <circle cx="281" cy="15" r="1.2"/><circle cx="80" cy="161" r="2"/><circle cx="23" cy="191" r="1.2"/>
+        <circle cx="213" cy="185" r="1.7"/><circle cx="178" cy="92" r="1.4"/><circle cx="124" cy="214" r="1.3"/>
+        <path d="M61 75l2 7 6 2-6 2-2 7-2-7-6-2 6-2zM224 48l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+      </pattern>
+    </defs>
+    <rect class="night-only" width="100%" height="72%" fill="url(#stars)"/>
+    <g class="woods-only" fill="var(--leaf)" color="var(--leaf)">
+      <path d="M0 0H330Q267 49 151 42Q112 103 68 78Q61 143 0 168ZM1440 0H1110Q1220 83 1262 50Q1327 133 1382 118Q1407 180 1440 176Z"/>
+      <use href="#frond" transform="translate(7 42) rotate(-25) scale(1.1)"/>
+      <use href="#frond" transform="translate(212 14) rotate(-23) scale(.88)"/>
+      <use href="#frond" transform="translate(1417 92) scale(-1.1 1.1)"/>
+      <use href="#frond" transform="translate(1272 31) scale(-.87 .87)"/>
+    </g>
+    <path d="M0 424Q92 386 215 461T565 519T925 451T1180 502Q1321 403 1440 355V900H0Z" fill="var(--ridge)"/>
+    <path d="M0 540Q148 510 354 613T914 563T1440 546V900H0Z" fill="var(--pine-far)"/>
+    <g fill="var(--pine-far)">
+      <use href="#grove" transform="translate(0 424) scale(.64)"/>
+      <use href="#grove" transform="translate(149 470) scale(.62)"/>
+      <use href="#grove" transform="translate(1438 436) scale(-.72 .72)"/>
+      <use href="#grove" transform="translate(1265 459) scale(-.6 .6)"/>
+    </g>
+    <path d="M0 640Q487 785 772 653T1440 650V900H0Z" fill="var(--pine-mid)"/>
+    <use href="#tree-edge"/><use href="#tree-edge" transform="translate(1440 -45) scale(-1 1.06)"/>
+    <g fill="#ffe895" opacity=".8"><circle cx="87" cy="695" r="3"/><circle cx="184" cy="586" r="2"/><circle cx="157" cy="751" r="3.5"/><circle cx="1307" cy="705" r="3.4"/><circle cx="1390" cy="622" r="2.6"/><circle cx="1219" cy="541" r="2.2"/></g>
+  </svg>
+</div>
+<button id="settings-button" type="button" aria-label="Настройки" aria-haspopup="dialog" aria-controls="settings" title="Настройки" onclick="openSettings()">
+  <svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M13 3l.7-1h4.6L19 6l3 1.3 3.4-2 3.1 3.1-1.9 3.4 1.2 2.7 3.2.7v3.7l-3.6.9-1.2 2.6 1.7 3.1-3.3 3.2-3.2-1.9-2.7 1.1-.7 3.1h-4.3l-.9-3.5-2.5-1.1-3.3 1.7-3-3.3 1.8-3.1-1.1-2.6-3.6-.9v-4.5l3.6-.9 1.1-2.7L4 7l3.3-3.1 3.2 1.9 2.3-.9Z" transform="translate(1 1) scale(.935)"/>
+    <circle cx="16" cy="16" r="5.2" fill="#ffd46b"/>
+  </svg><span>Настройки</span>
+</button>
+<dialog id="settings" aria-labelledby="settings-title" onkeydown="event.stopPropagation()" onclick="if(event.target===this)this.close()">
+  <div class="settings-content">
+    <div class="settings-head">
+      <h2 id="settings-title">Настройки</h2>
+      <button type="button" class="settings-close" aria-label="Закрыть настройки" onclick="this.closest('dialog').close()" autofocus>×</button>
+    </div>
+    <label class="sound-option">
+      <span>Звук</span><span id="sound-status" aria-hidden="true">Включён</span>
+      <input id="sound-switch" type="checkbox" role="switch" aria-label="Звук" checked onchange="changePreference('sound',this.checked)">
+    </label>
+    <fieldset class="scene-options" onchange="changePreference('theme',event.target.value)">
+      <legend>Фон</legend>
+      <label><input type="radio" name="scene" aria-label="Дневной" value="day" checked>
+        <span class="sample day"><i></i></span>Дневной</label>
+      <label><input type="radio" name="scene" aria-label="Ночной" value="night">
+        <span class="sample night"><i></i></span>Ночной</label>
+      <label><input type="radio" name="scene" aria-label="Лесной" value="forest">
+        <span class="sample forest"><i></i></span>Лесной</label>
+    </fieldset>
+    <label id="night-control" class="adjustment" hidden>
+      <span>Яркость <output id="brightness-value" for="brightness"></output></span>
+      <input id="brightness" type="range" min="0" max="100" step="1" aria-label="Яркость ночного фона" oninput="changePreference('brightness',this.valueAsNumber)">
+      <small><span>Темнее</span><span>Ярче</span></small>
+    </label>
+    <label id="forest-control" class="adjustment" hidden>
+      <span>Теплота <output id="warmth-value" for="warmth"></output></span>
+      <input id="warmth" type="range" min="0" max="100" step="1" aria-label="Теплота лесного фона" oninput="changePreference('warmth',this.valueAsNumber)">
+      <small><span>Прохладнее</span><span>Теплее</span></small>
+    </label>
+    <button class="settings-done" type="button" onclick="this.closest('dialog').close()">Готово</button>
+  </div>
+</dialog>
 <div id="app"></div>
 <script>
 /* ================= помощники ================= */
@@ -677,7 +1070,7 @@ const CCLS={N:'cN',T:'cT',U:'cU',M:'cM',R:'cR',B:'cB',P:'cP',A:'cA'};
 const tokSpan=(tk,extra='')=>`<span class="${CCLS[tk.k]}${extra}" data-tid="${tk.id}"${tk.from.length?` data-from="${tk.from.join(',')}"`:''}>${tk.v}</span>`;
 
 /* прыжок: копии чисел-источников летят по дуге в число-цель */
-function jumpSound(merge){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+function jumpSound(merge){if(!preferences.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
   o.type='sine';o.frequency.setValueAtTime(merge?500:380,t);o.frequency.exponentialRampToValueAtTime(merge?1300:900,t+0.16);
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);
   o.connect(g).connect(c.destination);o.start(t);o.stop(t+0.22);}catch(e){}}
@@ -797,9 +1190,65 @@ function buildTasks(){
   return L;
 }
 
+/* Настройки школы не зависят от темы урока и состояния игры. */
+const preferenceKey='pushinka.settings.v1';
+function schoolPreferences(data){
+  const level=(value,fallback)=>Number.isFinite(value)?Math.min(100,Math.max(0,Math.round(value))):fallback;
+  return {
+    sound:data?.sound!==false,
+    theme:['day','night','forest'].includes(data?.theme)?data.theme:'day',
+    brightness:level(data?.brightness,40),
+    warmth:level(data?.warmth,65)
+  };
+}
+function readPreferences(){
+  try{return schoolPreferences(JSON.parse(localStorage.getItem(preferenceKey)))}
+  catch(e){return schoolPreferences()}
+}
+let preferences=readPreferences(),actx=null;
+function applyPreferences(){
+  const {sound,theme,brightness,warmth}=preferences;
+  if(!sound&&actx){
+    actx.close().catch(()=>{});
+    actx=null;
+  }
+  const panel=document.querySelector('#settings');
+  if(!panel)return;
+  const body=document.body;
+  body.dataset.scene=theme;
+  body.style.setProperty('--light',brightness+'%');
+  body.style.setProperty('--glow-level',String(.53+brightness*.0115));
+  body.style.setProperty('--heat',warmth+'%');
+  panel.querySelector('#sound-switch').checked=sound;
+  panel.querySelector('#sound-status').textContent=sound?'Включён':'Выключен';
+  panel.querySelectorAll('input[name="scene"]').forEach(radio=>radio.checked=radio.value===theme);
+  panel.querySelector('#night-control').hidden=theme!=='night';
+  panel.querySelector('#forest-control').hidden=theme!=='forest';
+  for(const key of ['brightness','warmth']){
+    panel.querySelector('#'+key).value=preferences[key];
+    panel.querySelector('#'+key+'-value').textContent=preferences[key]+'%';
+  }
+  const quick=document.querySelector('.snd');
+  if(quick){
+    quick.textContent=sound?'🔊':'🔇';
+    quick.setAttribute('aria-pressed',String(sound));
+  }
+}
+function changePreference(key,value){
+  preferences=schoolPreferences({...preferences,[key]:value});
+  applyPreferences();
+  try{localStorage.setItem(preferenceKey,JSON.stringify(preferences))}catch(e){}
+}
+function openSettings(){
+  document.getElementById('settings').showModal();
+}
+window.addEventListener('storage',e=>{
+  if(e.key===preferenceKey){preferences=readPreferences();applyPreferences()}
+});
+applyPreferences();
+
 /* ================= звук и конфетти ================= */
-let actx=null,soundOn=true;
-function tones(fs,type='triangle'){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+function tones(fs,type='triangle'){if(!preferences.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
   fs.forEach((f,i)=>{const t=actx.currentTime+i*0.11,o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;
     g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
     o.connect(g).connect(actx.destination);o.start(t);o.stop(t+0.35)})}catch(e){}}
@@ -812,11 +1261,11 @@ function noise(t,dur,freq,q,vol){const c=actx,len=Math.max(1,Math.floor(c.sample
 function knock(t,freq,vol){const c=actx,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*0.6,t+0.06);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.07);o.connect(g).connect(c.destination);o.start(t);o.stop(t+0.08);}
 /* орешки сыплются в дупло: дробный деревянный стук */
-function rattle(){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const now=actx.currentTime;
+function rattle(){if(!preferences.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const now=actx.currentTime;
   for(let k=0;k<9;k++){const t=now+k*0.035+Math.random()*0.03,v=0.5*(1-k/11);
     knock(t,700+Math.random()*700,v*0.5);noise(t,0.035,2500+Math.random()*2500,4,v*1.2);}}catch(e){}}
 /* ошибка: треск раскалывающегося орешка и грустное «уа-уа» */
-function oops(){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx,now=c.currentTime;
+function oops(){if(!preferences.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx,now=c.currentTime;
   noise(now,0.09,1800,0.8,1.4);noise(now+0.05,0.12,900,1,0.9);knock(now,180,0.5);
   [[466,415,0.25],[415,349,0.25],[392,294,0.6]].forEach(([f1,f2,d],i)=>{const t=now+0.3+i*0.3,o=c.createOscillator(),g=c.createGain();
     o.type='triangle';o.frequency.setValueAtTime(f1,t);o.frequency.linearRampToValueAtTime(f2,t+d);
@@ -838,13 +1287,12 @@ let tasks,idx,nuts,results,st;
 function header(){
   const dots=tasks.map((_,i)=>{const r=results[i];const c=i===idx&&r===undefined?'cur':'';
     return `<span class="dot ${c}">${r==='star'?'⭐':r==='help'?'👍':r==='learn'?'📘':(i===idx?'🐿️':'')}</span>`}).join('');
-  return `<div class="top"><div class="dots">${dots}</div><div class="prog">📝 ${idx+1}/${tasks.length}</div><div style="display:flex;gap:8px;align-items:center"><span class="nutcount" id="nutc">🌰 <span id="nutn">${shownNuts=nuts}</span></span><button class="snd" onclick="toggleSound(this)">${soundOn?'🔊':'🔇'}</button><button class="home" onclick="askExit()">🏠 В меню</button></div></div>`}
+  return `<div class="top"><div class="dots">${dots}</div><div class="prog">📝 ${idx+1}/${tasks.length}</div><div style="display:flex;gap:8px;align-items:center"><span class="nutcount" id="nutc">🌰 <span id="nutn">${shownNuts=nuts}</span></span><button class="snd" aria-label="Звук игры" aria-pressed="${preferences.sound}" onclick="changePreference('sound',!preferences.sound)">${preferences.sound?'🔊':'🔇'}</button><button class="home" onclick="askExit()">🏠 В меню</button></div></div>`}
 function askExit(){if(document.getElementById('exitbox'))return;
   const d=document.createElement('div');d.id='exitbox';d.className='overlay';
   d.innerHTML=`<div class="card center" style="max-width:420px"><div style="font-size:60px">🐿️</div><p class="big">Вернуться в меню темы?<br><span style="font-size:19px;color:#596f4d">Орешки этой игры не сохранятся.</span></p>
    <div class="tnav" style="justify-content:center;flex-wrap:wrap"><button class="btn green" onclick="document.getElementById('exitbox').remove()">Остаться</button><button class="btn" onclick="document.getElementById('exitbox').remove();startScreen()">🏠 В меню</button></div></div>`;
   document.body.appendChild(d);}
-function toggleSound(b){soundOn=!soundOn;b.textContent=soundOn?'🔊':'🔇'}
 
 /* ================= меню ================= */
 function nameScreen(onSave = showCatalog){
@@ -885,7 +1333,7 @@ function resetView(){
 
 // Для следующей проверки добавьте класс целиком или код отдельной темы.
 const openGrades = new Set([2]);
-const openTopics = new Set(['1-math-3','6-math-3']);
+const openTopics = new Set(['1-math-3','6-math-3','6-math-4']);
 const subjectOpen = subject => subject.topics.some(t => t.isOpen);
 const gradeOpen = grade => curriculum[grade].some(subjectOpen);
 const lockIcon = '<span class="lock" aria-hidden="true">🔒</span>';
@@ -958,7 +1406,8 @@ function subjectScreen(grade, subject, notice){
 function showCatalog(){
   resetView();
   CUR = null;
-  const route = location.hash.match(/^#class-(\d{1,2})(?:\/(\w+)(?:\/(\d+))?)?$/);
+  const sumRoute=location.hash.match(/^#class-6\/math\/4\/(sums|sums-game)$/);
+  const route = (sumRoute?'#class-6/math/4':location.hash).match(/^#class-(\d{1,2})(?:\/(\w+)(?:\/(\d+))?)?$/);
   if(!route) return homeScreen();
   const grade = Number(route[1]);
   const subjects = curriculum[grade];
@@ -971,6 +1420,10 @@ function showCatalog(){
   if(!topic) return subjectScreen(grade, subject);
   if(!topic.isOpen) return subjectScreen(grade, subject, 'Эта тема пока закрыта.');
   CUR = {...topic, grade, subject};
+  if(sumRoute&&CUR.fractionLab){
+    LESSONS=CUR.lessons;
+    return sumRoute[1]==='sums'?openTheory(2):begin(true);
+  }
   startScreen();
 }
 
@@ -978,6 +1431,7 @@ function showCatalog(){
 function startScreen(){
   resetView();
   if(!CUR?.isOpen)return showCatalog();
+  if(CUR.fractionLab&&location.hash.startsWith('#class-6/math/4/'))window.history?.replaceState(null,'','#class-6/math/4');
   LESSONS=CUR.lessons;
   const count = CUR.count;
   app.innerHTML=`<div class="card center fit">
@@ -988,6 +1442,14 @@ function startScreen(){
     <div class="story">${CUR.story}</div>
     <h1${CUR.longTitle?' class="prop-heading"':''}>${CUR.h1}</h1>
     <p class="big">${CUR.intro} Что выберешь?</p>
+    ${CUR.fractionLab?`<section class="fx-feature fx-sum-line">
+      <h2>Сложение дробей с x</h2>
+      ${fxFormula(fxSumLine(fxSumExamples[0]))}
+      <div class="fx-row">
+        <a class="fx-tool" href="#class-6/math/4/sums">Разобрать 3 примера</a>
+        <a class="fx-tool primary" href="#class-6/math/4/sums-game">Играть с суммами</a>
+      </div>
+    </section>`:''}
     <div class="menu">
       <button class="mcard theory" onclick="openTheory(0)"><span class="mi">📖</span><span class="mt">Учимся</span><span class="ms">${CUR.tsub}</span></button>
       <button class="mcard practice" onclick="begin()"><span class="mi">🎮</span><span class="mt">Играем</span><span class="ms">${count} ${plural(count,['задание','задания','заданий'])} и орешки за ответы</span></button>
@@ -1060,9 +1522,10 @@ function renderTheory(){const L=LESSONS[L_i],lastLesson=L_i===LESSONS.length-1,a
   let nextLabel,nextFn;
   if(!allShown){nextLabel='Дальше 👉';nextFn='theoryNext()'}
   else if(!lastLesson){nextLabel='Следующий урок ➜';nextFn=`openTheory(${L_i+1})`}
+  else if(CUR.fractionLab){nextLabel='Играть с суммами';nextFn='begin(true)'}
   else{nextLabel='Играть! 🎮';nextFn='begin()'}
   app.innerHTML=`<div class="top"><div class="dots">${dots}</div><button class="home" onclick="startScreen()">🏠 В меню</button></div>
-   <div class="card"><div class="lesson-count">Урок ${L_i+1} из ${LESSONS.length} · Шаг ${L_k+1} из ${L.chunks.length}</div>
+   <div class="card"><div class="lesson-count">Урок ${L_i+1} из ${LESSONS.length}${L.chunks.length===1?'':` · Шаг ${L_k+1} из ${L.chunks.length}`}</div>
    <div class="who"><div class="face">${L.face}</div><div class="bubble"><b>${L.title}</b></div></div>
    ${body}
    <div class="tnav bottom">${(L_i>0||L_k>0)?`<button class="btn" onclick="theoryBack()">👈 Назад</button>`:'<span></span>'}<button class="btn green" onclick="${nextFn}">${nextLabel}</button></div></div>`;
@@ -1072,10 +1535,10 @@ function renderTheory(){const L=LESSONS[L_i],lastLesson=L_i===LESSONS.length-1,a
 function theoryNext(){window.scrollTo(0,0);L_k++;tones([660,880]);renderTheory()}
 function theoryBack(){window.scrollTo(0,0);if(L_k>0){L_k--;renderTheory()}else{L_i--;L_k=LESSONS[L_i].chunks.length-1;renderTheory()}}
 
-function begin(){
+function begin(sumsOnly=false){
   if(!CUR?.isOpen)return showCatalog();
-  if(!NAME) return nameScreen(begin);
-  tasks=newRound(CUR);idx=0;nuts=0;results=[];showTask();
+  if(!NAME) return nameScreen(()=>begin(sumsOnly));
+  tasks=newRound(CUR,sumsOnly);idx=0;nuts=0;results=[];showTask();
   window.scrollTo(0,0);
 }
 
@@ -1086,11 +1549,16 @@ function guard(ms){guardUntil=Date.now()+ms;const c=document.getElementById('ctl
 document.addEventListener('click',e=>{if(Date.now()<guardUntil&&e.target.closest&&e.target.closest('#ctl')){e.stopPropagation();e.preventDefault()}},true);
 function showTask(){
   const t=tasks[idx];st={tries:0,step:0,err:false,input:'',done:false,lock:false};
+  if(t.equation)st.alternative=tasks.findIndex((other,k)=>k>idx&&other.equation&&other.sum===t.sum&&other.kind!==t.kind);
   app.innerHTML=header()+`<div class="card">
     <div class="num-label">Задание ${idx+1} из ${tasks.length}</div>
     ${t.finalAnswerOnly?'':`<div class="who"><div class="face">${t.face}</div><div class="bubble">${t.q}</div></div>`}
-    <div id="main">${t.html}</div><div id="stepsBox"></div><div id="fb" class="fb"></div><div id="ctl"></div></div>`;
-  if(t.type==='clock'){
+    <div id="main">${st.alternative>idx?fxSwitchBar(t.kind):''}${t.html}</div><div id="stepsBox"></div><div id="fb" class="fb"></div><div id="ctl"></div></div>`;
+  if(t.equation&&t.draft)document.getElementById('ans').value=t.draft;
+  if(t.type==='fractionDrop'){
+    document.getElementById('ctl').innerHTML='<button class="btn green next" onclick="fxSubmit()">Проверить ответ ✓</button>';
+  }
+  else if(t.type==='clock'){
     document.getElementById('ctl').innerHTML='<button class="btn green next" onclick="checkClock()">Проверить время ✓</button>';
   }
   else if(t.type==='choice')renderChoices();
@@ -1128,9 +1596,11 @@ function renderSteps(){const t=tasks[idx];
 /* --- цифровая клавиатура --- */
 function renderPad(){
   const {finalAnswerOnly:direct,wholeOnly}=tasks[idx];
+  const ratio=tasks[idx].ratio&&!wholeOnly;
   const bottom=wholeOnly?['0','⌫']:direct?[',','0','⌫']:['⌫','0'];
   const keys=['1','2','3','4','5','6','7','8','9',...bottom,'✓'];
-  document.getElementById('ctl').innerHTML=`<div class="pad${direct?' p-pad':''}${wholeOnly?' whole':''}">${keys.map(k=>`<button class="btn ${k==='⌫'?'del':k==='✓'?'go':''}" data-k="${k}">${direct&&k==='✓'?'Проверить ответ ✓':k}</button>`).join('')}</div>`;
+  if(ratio)keys.splice(0,keys.length,'1','2','3','/','4','5','6',',','7','8','9','⌫','0',' ','✓');
+  document.getElementById('ctl').innerHTML=`<div class="pad${direct?' p-pad':''}${wholeOnly?' whole':''}${ratio?' fx-pad':''}">${keys.map(k=>`<button class="btn ${k==='⌫'?'del':k==='✓'?'go':''}" data-k="${k}">${direct&&k==='✓'?'Проверить ответ ✓':k===' '?'Пробел':k}</button>`).join('')}</div>`;
   document.querySelectorAll('.pad .btn').forEach(b=>b.onclick=()=>key(b.dataset.k));}
 function key(k){if(st.done||st.lock||document.getElementById('popbox')||document.getElementById('exitbox'))return;const box=document.getElementById('ans');if(!box)return;
   if(tasks[idx].finalAnswerOnly){
@@ -1153,7 +1623,7 @@ document.addEventListener('keydown',e=>{if(!tasks||!st)return;const t=tasks[idx]
       e.preventDefault();if(!e.repeat)key('✓');return;
     }
     if(e.target.id==='ans')return;
-    if(/^[0-9.,]$/.test(e.key)||e.key==='Backspace'){
+    if(/^[0-9.,]$/.test(e.key)||e.key==='Backspace'||(t.ratio&&e.key==='/')){
       e.preventDefault();key(e.key==='Backspace'?'⌫':e.key);
     }
     return;
@@ -1166,6 +1636,7 @@ function readAnswer(raw,wholeOnly=false){
   return /^(?:\d+|\d*\.\d+)$/.test(value)?Number(value):NaN;
 }
 function check(){const t=tasks[idx];const box=document.getElementById('ans');
+  if(t.ratio)return fxCheckNumber(t,box);
   const v=t.finalAnswerOnly?readAnswer(box.value,t.wholeOnly):parseInt(st.input,10);
   if(!Number.isFinite(v)){
     if(t.finalAnswerOnly)document.getElementById('fb').innerHTML='<div class="answer-note" role="status">'+(t.wholeOnly?'Введи ответ цифрами без запятой.':'Введи число. Дробную часть можно отделить запятой или точкой.')+'</div>';
@@ -1204,6 +1675,10 @@ function win(extra=''){const t=tasks[idx];st.done=true;
 /* --- ошибка --- */
 function miss(correct,reveal,final=false){const t=tasks[idx];st.err=true;st.tries++;st.input='';oops();crackNut();
   const fb=document.getElementById('fb');
+  if(t.type==='fractionDrop'&&st.tries===1){
+    fb.innerHTML='<div class="answer-note" role="status">Пока неверно. Проверь обе карточки и попробуй ещё раз.</div>';
+    return;
+  }
   if(t.type==='clock'&&st.tries===1){
     fb.innerHTML='<div class="answer-note" role="status">Пока неверно. Проверь обе стрелки и попробуй ещё раз.</div>';
     return;
@@ -1275,6 +1750,7 @@ function nextBtn(){const last=idx===tasks.length-1;
 
 /* --- финал --- */
 function finish(){window.scrollTo(0,0);const max=tasks.length*2;
+  const sumsOnly=tasks.every(t=>t.sum);
   const gold = nuts >= max - Math.min(4, Math.floor(max / 5));
   let medal,title;
   if(gold){medal='🥇';title='Золотая белочка!'}
@@ -1288,8 +1764,8 @@ function finish(){window.scrollTo(0,0);const max=tasks.length*2;
     <p class="big"><b>${esc(NAME)}</b> ${g("помогла","помог")} белочке Пушинке и ${g("собрала","собрал")}<br><span style="font-size:44px">🌰 ${nuts}</span> из ${max} орешков!</p>
     <p class="big">С первого раза решено <b>${stars}</b> из ${tasks.length} ⭐</p>
     <p class="big">${gold?CUR.master:`Ты отлично ${g('постаралась','постарался')}! Сыграй ещё раз — будет ещё лучше! 💪`}</p>
-    ${CUR.rule}
-    <div class="tnav" style="justify-content:center;flex-wrap:wrap"><button class="btn" onclick="startScreen()">🏠 В меню</button><button class="btn" onclick="openTheory(0)">📖 Повторить теорию</button><button class="btn green" onclick="begin()">Играть ещё раз 🔄</button></div>
+    ${sumsOnly?'<div class="rule">Сложи две известные дроби. Вычти известное слагаемое из обеих частей. Затем найди x.</div>':CUR.rule}
+    <div class="tnav" style="justify-content:center;flex-wrap:wrap"><button class="btn" onclick="startScreen()">🏠 В меню</button><button class="btn" onclick="openTheory(${sumsOnly?2:0})">📖 Повторить теорию</button><button class="btn green" onclick="begin(${sumsOnly})">Играть ещё раз 🔄</button></div>
     <div style="font-size:16px;color:#426248;margin-top:10px">В следующей игре будут другие задания.</div>
   </div></div>`;
   yay();confetti(60);setTimeout(()=>confetti(40),900);}
@@ -2099,6 +2575,15 @@ const curriculum = {
       roundPlan:['scaleDirect','scaleInverse','tableDirect','tableInverse','direct','share','recipe','work','decimal','travel','percent','budget'],
       rule:'<div class="rule">Для положительных величин проверь две вещи. Если отношение y / x постоянно, зависимость прямая пропорциональная. Если постоянно произведение x · y, она обратная пропорциональная.</div>',
       master:'Отлично! Ты умеешь различать два вида зависимости!',p1:'Верный ход! ⭐',p2:'Так держать! 💪'
+    },
+    {
+      icon:'🧩',story:'🐿️ 🧩',name:'Дробные выражения',sub:'дроби и уравнения с x',
+      intro:'Собирай дроби и находи x по диагоналям.',
+      tsub:'Дроби и уравнения с x',count:14,lessonPlan:fxLessons,fractionLab:true,finalAnswerOnly:true,
+      roundPlan:['build','values','basic','denLeftInt','numLeftInt','denRightInt','numRightInt',
+        'denLeftFrac','numLeftFrac','denRightFrac','numRightFrac','sumNum','sumDen','sumRight'],
+      rule:'<div class="rule">У равных дробей произведения по диагоналям равны. Знаменатель не может равняться нулю.</div>',
+      master:'Ты умеешь решать уравнения с дробями! ⭐',p1:'Верно! ⭐',p2:'Отлично получилось! 🌰'
     }
   ],[
     guidedTopic('👥','Местоимения','Определи разряд выделенного местоимения',
@@ -2305,10 +2790,10 @@ function readHistory(key){
   }catch(e){}
   return rememberedRounds.get(key)||[];
 }
-function newRound(topic){
+function newRound(topic,sumsOnly=false){
   const key='pushinka.round.v2.'+topic.code;
   const previous=readHistory(key);
-  const round=topic.makeRound(previous);
+  const round=sumsOnly&&topic.fractionLab?fxSumsRound(topic,previous):topic.makeRound(previous);
   const ids=round.map(t=>t.exerciseId);
   const recent=[...ids,...previous.filter(id=>!ids.includes(id))].slice(0,topic.classic?ids.length:120);
   rememberedRounds.set(key,recent);
@@ -2375,6 +2860,7 @@ function numeric(prompt,value,why,ask,min=0){
   return question(prompt,value,why,wrong,ask);
 }
 function asTask(row,topic,i){
+  if(topic.fractionLab)return fxTask(row);
   if(topic.clock)return clockTask(row);
   const {prompt,answer,why,choices}=row;
   const ask=row.ask||topic.sub;
@@ -2419,15 +2905,575 @@ function bankRound(topic,history){
     const pools=new Map(topic.roundPlan.map(group=>[group,[]]));
     candidates.forEach(row=>pools.get(row.group).push(row));
     const used=new Set();
-    return topic.roundPlan.map((group,i)=>{
+    const round=topic.roundPlan.map((group,i)=>{
       const pool=pools.get(group);
       const pos=pool.findIndex(row=>!row.fact||!used.has(row.fact));
       const row=pool.splice(Math.max(0,pos),1)[0];
       if(row.fact)used.add(row.fact);
       return asTask(row,topic,i);
     });
+    // В каждой четвёрке уравнений x встречается во всех четырёх позициях.
+    if(topic.fractionLab)return [...round.slice(0,3),...shuffle(round.slice(3,7)),...shuffle(round.slice(7,11)),...round.slice(11)];
+    return round;
   }
   return shuffle(candidates.slice(0,topic.count)).map((row,i)=>asTask(row,topic,i));
+}
+
+/* Дробные выражения. Более длинная черта обозначает последнее деление. */
+function fxFrac(a,b,main=false){
+  return `<span class="fx-frac${main?' major':''}"><span>${a}</span><span>${b}</span></span>`;
+}
+const fxMain=(a,b)=>fxFrac(a,b,true);
+const fxFormula=body=>'<div class="fx-math">'+body+'</div>';
+const fxColor=(a,b)=>fxMain('<b class="up">'+a+'</b>','<b class="down">'+b+'</b>');
+const fxInline=(a,b)=>'<span class="up">('+a+')</span> : <span class="down">('+b+')</span>';
+function fxBoard(cards,{game=false,hint='',success=''}={}){
+  // Первые две карточки составляют ответ. Их позиции в наборе перемешаны.
+  const order=shuffle(seq(cards.length,0));
+  const tokens=order.map(i=>`<button type="button" class="fx-item" data-card="${i}" aria-pressed="false"
+    onclick="fxSelect(this)" onpointerdown="fxGrab(this,event)">${esc(String(cards[i]))}</button>`).join('');
+  const slot=(i,name)=>`<button class="fx-slot" type="button" data-place="${i}" data-label="${name}" onclick="fxPlace(this)">${name}</button>`;
+  return `<div class="fx-board" data-play="${game}">
+    <div class="fx-help">Перетащи карточку или нажми на неё, а затем на нужное место.</div>
+    <div class="fx-pool">${tokens}</div>
+    <div class="fx-work"><div class="fx-sockets">${slot(0,'Числитель')}${slot(1,'Знаменатель')}</div></div>
+    <div class="fx-row">
+      ${game?'':'<button type="button" class="fx-tool" onclick="fxHint(this)">Подсказка</button>'}
+      <button type="button" class="fx-tool" onclick="fxReset(this)">↻ Заново</button>
+    </div>
+    <div class="fx-feedback" role="status"></div>
+    ${game?'':'<template class="fx-clue">'+hint+'</template><template class="fx-success">'+success+'</template>'}
+  </div>`;
+}
+const fxCards=board=>Array.from(board.querySelectorAll('.fx-item'));
+const fxSlots=board=>Array.from(board.querySelectorAll('.fx-slot'));
+const fxRead=board=>fxSlots(board).map(b=>b.dataset.value??'');
+const fxRight=values=>values[0]==='0'&&values[1]==='1';
+function fxFeedback(board,html,good=false){
+  const fb=board.querySelector('.fx-feedback');
+  fb.classList.toggle('good',good);
+  fb.innerHTML=html;
+}
+function fxHint(button){
+  const board=button.closest('.fx-board');
+  fxFeedback(board,board.querySelector('.fx-clue').innerHTML);
+}
+function fxSelect(button){
+  const board=button.closest('.fx-board');
+  const selected=button.getAttribute('aria-pressed')!=='true';
+  for(const card of fxCards(board))card.setAttribute('aria-pressed',String(card===button&&selected));
+  fxFeedback(board,selected?'Теперь выбери место над чертой или под ней.':'');
+}
+function fxPaint(board,values){
+  const cards=fxCards(board);
+  cards.forEach(card=>{
+    card.disabled=values.includes(card.dataset.card);
+    card.setAttribute('aria-pressed','false');
+  });
+  fxSlots(board).forEach((slot,i)=>{
+    const card=cards.find(c=>c.dataset.card===values[i]);
+    slot.dataset.value=values[i];
+    slot.classList.toggle('filled',!!card);
+    slot.textContent=card?card.textContent:slot.dataset.label;
+    slot.setAttribute('aria-label',slot.dataset.label+(card?' '+card.textContent+'. Нажми, чтобы убрать.':''));
+  });
+  fxFeedback(board,'');
+  if(board.dataset.play==='true')document.getElementById('fb').innerHTML='';
+}
+function fxReset(button){
+  fxPaint(button.closest('.fx-board'),['','']);
+}
+function fxMoveFrom(from,slot){
+  if(!from||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const to=slot.getBoundingClientRect();
+  const dx=from.x+from.width/2-to.x-to.width/2,dy=from.y+from.height/2-to.y-to.height/2;
+  slot.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.8)'},{transform:'none'}],{duration:280,easing:'ease-out'});
+}
+function fxPlace(slot,card){
+  const board=slot.closest('.fx-board');
+  if(board.classList.contains('done'))return;
+  card=card||board.querySelector('.fx-item[aria-pressed="true"]');
+  const values=fxRead(board),i=Number(slot.dataset.place);
+  if(!card&&!values[i])return fxFeedback(board,'Сначала выбери карточку, потом нажми сюда.');
+  const from=card?.getBoundingClientRect();
+  values[i]=card?card.dataset.card:'';
+  fxPaint(board,values);
+  fxMoveFrom(from,slot);
+  if(board.dataset.play==='true'||values.includes(''))return;
+  if(fxRight(values)){
+    fxFeedback(board,board.querySelector('.fx-success').innerHTML,true);
+    tones([523,659,784]);
+  }else fxFeedback(board,'Пока не совпало. Нажми на карточку в дроби, чтобы вернуть её, и попробуй снова. '+board.querySelector('.fx-clue').innerHTML);
+}
+function fxGrab(card,event){
+  if(!event.isPrimary||event.button!==0||card.disabled)return;
+  const board=card.closest('.fx-board'),id=event.pointerId;
+  let ghost=null;
+  const slots=fxSlots(board);
+  function target(e){
+    const slot=document.elementFromPoint(e.clientX,e.clientY)?.closest('.fx-slot');
+    return slots.includes(slot)?slot:null;
+  }
+  function cleanup(){
+    ghost?.remove();
+    slots.forEach(s=>s.classList.remove('over'));
+    card.onpointermove=card.onpointerup=card.onpointercancel=card.onlostpointercapture=null;
+    if(card.hasPointerCapture(id))card.releasePointerCapture(id);
+  }
+  card.setPointerCapture(id);
+  card.onpointermove=e=>{
+    if(e.pointerId!==id)return;
+    if(!ghost){
+      if(Math.hypot(e.clientX-event.clientX,e.clientY-event.clientY)<6)return;
+      ghost=document.createElement('span');
+      ghost.className='fx-item fx-ghost';
+      ghost.textContent=card.textContent;
+      ghost.setAttribute('aria-hidden','true');
+      document.body.appendChild(ghost);
+    }
+    ghost.style.left=e.clientX+'px';
+    ghost.style.top=e.clientY+'px';
+    const over=target(e);
+    slots.forEach(s=>s.classList.toggle('over',s===over));
+  };
+  card.onpointerup=e=>{
+    if(e.pointerId!==id)return;
+    const slot=ghost&&target(e);
+    cleanup();
+    if(slot)fxPlace(slot,card);
+  };
+  card.onpointercancel=card.onlostpointercapture=cleanup;
+}
+function fxSubmit(){
+  const task=tasks[idx],board=document.querySelector('#main .fx-board');
+  if(!board||st.done||st.lock||task.type!=='fractionDrop')return;
+  const values=fxRead(board),code=values.join('/');
+  if(values.includes(''))return fxFeedback(board,'Заполни оба места в дроби.');
+  if(st.lastFraction===code)return fxFeedback(board,'Сначала измени свой ответ.');
+  st.lastFraction=code;
+  function freeze(){
+    board.classList.add('done');
+    board.querySelectorAll('button').forEach(b=>b.disabled=true);
+    fxSlots(board).forEach(b=>b.setAttribute('aria-label',b.dataset.label+' '+b.textContent));
+    fxFeedback(board,'');
+  }
+  if(fxRight(values)){freeze();win()}
+  else miss(task.answer,()=>{fxPaint(board,['0','1']);freeze()});
+}
+
+// Ответ храним как пару целых чисел. Равные дроби засчитываются одинаково.
+function fxSimplify(a,b){
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||b<=0)return null;
+  let x=Math.abs(a),y=b;
+  while(y)[x,y]=[y,x%y];
+  return [a/x,b/x];
+}
+const fxString=([n,d])=>d===1?String(n):n+'/'+d;
+const fxPretty=([n,d])=>d===1?String(n):fxFrac(n,d);
+function fxParse(raw){
+  const s=raw.trim().replace(',','.');
+  if(!s||s.length>16)return null;
+  const f=s.match(/^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/);
+  if(f){
+    const whole=Number(f[1]||0),n=Number(f[2]),d=Number(f[3]);
+    if(f[1]&&n>=d)return null;
+    return fxSimplify(whole*d+n,d);
+  }
+  if(!/^(?:\d+|\d*\.\d+)$/.test(s))return null;
+  const [whole,part='']=s.split('.');
+  return fxSimplify(Number(whole+part),10**part.length);
+}
+function fxCheckNumber(task,box){
+  if(st.done||st.lock)return;
+  const v=fxParse(box.value);
+  if(!v){
+    const note=task.sum?'Введи целое число в поле x.':'Введи число, например 3, 5/4 или 1,25. В знаменателе нельзя писать ноль.';
+    document.getElementById('fb').innerHTML='<div class="answer-note" role="status">'+note+'</div>';
+    return;
+  }
+  if(task.equation)document.querySelector('#main .fx-switch')?.remove();
+  if(v[0]===task.ratio[0]&&v[1]===task.ratio[1]){
+    box.readOnly=true;
+    box.classList.add('ok');
+    if(task.equation)fxFillAnswer(task,box);
+    win();
+  }else miss(task.answer,()=>{
+    box.value=task.answer;
+    box.readOnly=true;
+    box.classList.add('ok');
+  });
+}
+function fxFillAnswer(task,box){
+  const spot=document.querySelector('#main .fx-var');
+  if(!spot)return;
+  const from=box.getBoundingClientRect();
+  const value=String(task.ans).replace('.',',');
+  spot.textContent=value;
+  spot.classList.add('solved');
+  spot.closest('.fx-given').setAttribute('aria-label',task.exerciseId.replace('x',value));
+  fxMoveFrom(from,spot);
+}
+function fxCompute(){
+  const parts=['6 + 3 · 2','9 − 5'];
+  return `<div class="fx-step">
+    <div class="fx-work">${fxFormula(fxColor(parts[0],parts[1]))}
+    <span aria-hidden="true">⟶</span><div class="fx-sockets">${parts.map((part,i)=>`<button class="fx-slot filled" type="button" aria-label="Вычислить ${i?'знаменатель':'числитель'}" onclick="fxEvaluate(this,${i})">${part}</button>`).join('')}</div></div>
+    <div class="fx-feedback" role="status"></div><div class="fx-row">
+    <button class="fx-tool primary" type="button" onclick="fxEvaluate(this,2)">Выполнить деление</button>
+    <button class="fx-tool" type="button" onclick="this.closest('.fx-step').outerHTML=fxCompute()">↻ Заново</button></div></div>`;
+}
+function fxEvaluate(button,i){
+  const area=button.closest('.fx-step'), slots=fxSlots(area);
+  if(i<2){
+    button.textContent=i?4:12;
+    button.disabled=true;
+    fxFeedback(area,i?'Знаменатель равен 9 − 5 = 4. Делить на 4 можно.':'Сначала 3 · 2 = 6. Потом 6 + 6 = 12. Это числитель.',true);
+  }else if(slots.every(b=>b.disabled)){
+    fxFeedback(area,fxFormula(fxColor(12,4)+' = 12 : 4 = 3')+'Проверим. Если умножить 3 на 4, вернётся 12.',true);
+  }else fxFeedback(area,'Сначала нажми на оба выражения над и под чертой.');
+}
+
+// Сначала левая дробь сверху вниз, затем правая. Индексы по диагонали дают в сумме 3.
+function fxEquation(terms){
+  const pos=terms.indexOf('x'),mate=3-pos;
+  const [a,b]=pos===0||pos===3?[2,1]:[0,3];
+  const factor=terms[mate],product=terms[a]*terms[b];
+  const ratio=fxSimplify(product,factor);
+  const decimal=String(ratio[0]/ratio[1]).replace('.',',');
+  return {pos,mate,a,b,factor,product,ratio,decimal};
+}
+function fxEquality(terms){
+  const [a,b,c,d]=terms.map(n=>n==='x'?'<b class="fx-var">x</b>':n);
+  return fxMain(a,b)+' = '+fxMain(c,d);
+}
+function fxQuotient(eq){
+  const {product,factor,ratio,decimal}=eq;
+  const raw=fxFrac('<span data-move="product">'+product+'</span>','<span data-move="factor">'+factor+'</span>');
+  const reduced=ratio[1]!==1&&product!==ratio[0]?' = '+fxPretty(ratio):'';
+  return fxFormula('x = '+raw+'<span data-result>'+reduced+' = <span data-decimal>'+decimal+'</span></span>');
+}
+const fxExamples={
+  den:[[1,'x',2,3],[3,4,6,'x'],[4,'x',2,5],[2,5,3,'x'],[6,'x',4,6]],
+  num:[['x',12,2,3],[3,4,'x',6],['x',4,2,5],[2,5,'x',3],['x',6,4,6]]
+};
+function fxSwitchBar(kind){
+  const blank='<i class="fx-place"></i>';
+  return `<div class="fx-switch" role="group" aria-label="Где находится x?">
+      <button type="button" aria-pressed="${kind==='num'}" aria-label="x в числителе" onclick="fxSwitch(this,'num')">${fxFrac('<b>x</b>',blank)} Числитель</button>
+      <button type="button" aria-pressed="${kind==='den'}" aria-label="x в знаменателе" onclick="fxSwitch(this,'den')">${fxFrac(blank,'<b>x</b>')} Знаменатель</button>
+    </div>`;
+}
+function fxCrossBoard(){
+  return `<section class="fx fx-cross" data-kind="den" data-example="0" data-phase="0">
+    ${fxSwitchBar('den')}
+    <div class="fx-scene">${fxCrossContent('den',0,0)}</div></section>`;
+}
+// Переставляем два ещё не проверенных задания. Состав раунда и счёт не меняются.
+function fxGameSwitch(kind){
+  const j=st.alternative;
+  if(st.done||st.tries||st.lock||!(j>idx)||tasks[j].kind!==kind)return;
+  const from=document.querySelector('#main .fx-var')?.getBoundingClientRect();
+  tasks[idx].draft=document.getElementById('ans').value;
+  [tasks[idx],tasks[j]]=[tasks[j],tasks[idx]];
+  document.getElementById('main').innerHTML=fxSwitchBar(kind)+tasks[idx].html;
+  document.getElementById('ans').value=tasks[idx].draft||'';
+  document.getElementById('fb').innerHTML='';
+  fxMoveFrom(from,document.querySelector('#main .fx-var'));
+}
+function fxSwitch(button,kind){
+  const area=button.closest('.fx-cross');
+  if(!area)return fxGameSwitch(kind);
+  if(area.dataset.kind===kind)return;
+  const i=Number(area.dataset.example);
+  const from=area.querySelector('[data-at="'+fxExamples[area.dataset.kind][i].indexOf('x')+'"]').getBoundingClientRect();
+  area.dataset.kind=kind;
+  area.dataset.phase='0';
+  area.querySelectorAll('.fx-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  area.querySelector('.fx-scene').innerHTML=fxCrossContent(kind,i,0);
+  fxMoveFrom(from,area.querySelector('.fx-node.blue'));
+}
+function fxCrossContent(kind,i,phase,sum=null){
+  const terms=sum?sum.terms:fxExamples[kind][i],eq=fxEquation(terms);
+  const {pos,mate,a,b,factor,product,decimal}=eq;
+  const where=['Числитель слева','Знаменатель слева','Числитель справа','Знаменатель справа'];
+  const coords=['15 25','15 75','85 25','85 75'];
+  const line=(from,to,color)=>`<path pathLength="1" stroke="${color}" d="M ${coords[from]} L ${coords[to]}"/>`;
+  const numbers=terms.map((v,k)=>{
+    const value=phase===5&&k===pos?decimal:v;
+    const blue=k===pos||k===mate&&phase>=1;
+    const amber=!blue&&phase>=2;
+    return `<button type="button" class="fx-node ${blue?'blue':amber?'amber':''}" data-at="${k}"
+      style="grid-row:${k%2+1};grid-column:${k<2?1:3}" aria-label="${where[k]}, ${value}"
+      onclick="fxCrossPick(this,${k})" ${blue||amber?'disabled':''}>${value}</button>`;
+  }).join('');
+  const token=(k,ready,cls)=>ready?`<b class="${cls}" data-term="${k}">${terms[k]}</b>`:'<b class="empty">?</b>';
+  const left=token(pos,phase>0,'blue')+' · '+token(mate,phase>0,'blue');
+  const right=phase>=3?`<b class="amber" data-total>${product}</b>`:token(a,phase>=2,'amber')+' · '+token(b,phase>=2,'amber');
+  const note=[
+    'Нажми на число по диагонали от x.'+(kind==='den'?' Помни, что x ≠ 0.':''),
+    'Нажми на любое из двух оставшихся чисел.',
+    'Произведения по диагоналям равны. Вычисли правую часть.',
+    'Чтобы оставить x, раздели обе части на '+factor+'.',
+    'Подставь ответ вместо x и проверь обе диагонали.',
+    'Подставили '+decimal+' вместо x. Произведения равны!'
+  ][phase];
+  const next=['','','Умножить '+terms[a]+' на '+terms[b],'Разделить на '+factor,'Подставить и проверить',''][phase];
+  return `<div class="fx-question" role="status">${note}</div>
+    <div class="fx-step">
+      <div class="fx-diagram">
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          ${phase>=1?line(pos,mate,'#2269b3'):''}${phase>=2?line(a,b,'#ce6516'):''}
+        </svg>
+        <span class="equals">=</span>${numbers}
+      </div>
+      <div class="fx-product">${left} = ${right}</div>
+      ${phase>=4?fxQuotient(eq):''}
+    </div>
+    ${phase===5?`<div class="fx-result"><span class="up">${decimal} · ${factor}</span> = ${product} &nbsp; ✓ &nbsp; <span class="down">${terms[a]} · ${terms[b]}</span> = ${product}</div>`:''}
+    <div class="fx-row">
+      ${!sum&&(phase===0||phase===5)?'<button type="button" class="fx-tool" onclick="fxCrossPick(this,-2)">Ещё пример</button>':''}
+      ${sum&&phase===5?'<button type="button" class="fx-tool primary" onclick="fxSumGo(this,0,'+((i+1)%fxSumExamples.length)+')">Ещё пример</button>':''}
+      ${next?`<button type="button" class="fx-tool primary" onclick="fxCrossPick(this)">${next}</button>`:''}
+      ${phase?'<button type="button" class="fx-tool" onclick="fxCrossPick(this,-1)">↻ Сначала</button>':''}
+    </div>`;
+}
+function fxCrossPick(button,at){
+  const area=button.closest('.fx-cross'),kind=area.dataset.kind;
+  let i=Number(area.dataset.example),phase=Number(area.dataset.phase);
+  const sum=area.classList.contains('fx-sum')?fxSumExamples[i]:null;
+  if(sum&&at===-1)return fxSumGo(button,0,i);
+  const eq=fxEquation(sum?sum.terms:fxExamples[kind][i]);
+  const {pos,mate,a,b}=eq;
+  if(phase===0&&at!==-2&&at!==mate){
+    const note=area.querySelector('.fx-question');
+    note.classList.add('fx-warn');
+    note.textContent='Выбери число в другой дроби '+(pos%2?'над чертой.':'под чертой.');
+    return;
+  }
+  if(at===-1)phase=0;
+  else if(at===-2){i=(i+1)%fxExamples[kind].length;phase=0}
+  else phase++;
+  area.dataset.phase=phase;
+  area.dataset.example=i;
+  area.querySelector('.fx-scene').innerHTML=fxCrossContent(kind,i,phase,sum);
+  if(sum&&phase===5){
+    const spot=area.querySelector('.fx-given .fx-var');
+    spot.textContent=eq.decimal;
+    spot.classList.add('solved');
+  }
+  if(!phase||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const find=s=>area.querySelector(s);
+  function fly(from,to,delay=0){
+    const start=from.getBoundingClientRect(),end=to.getBoundingClientRect();
+    const x=start.left+start.width/2-end.left-end.width/2;
+    const y=start.top+start.height/2-end.top-end.height/2;
+    to.animate([{transform:'translate('+x+'px,'+y+'px)',opacity:0},
+      {transform:'translate('+(x*.85)+'px,'+(y*.85)+'px)',opacity:1,offset:.21},
+      {transform:'translate(0,0)',opacity:1}],{duration:680,delay,easing:'ease-in-out',fill:'backwards'});
+  }
+  if(phase<=2){
+    find('svg path:last-child').animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:470});
+    const pair=phase===1?[pos,mate]:[a,b];
+    pair.forEach((k,j)=>fly(find('[data-at="'+k+'"]'),find('[data-term="'+k+'"]'),420+j*190));
+  }else if(phase===3){
+    find('[data-total]').animate([{transform:'scale(.55)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:520});
+  }else if(phase===4){
+    fly(find('[data-total]'),find('[data-move="product"]'));
+    fly(find('[data-term="'+mate+'"]'),find('[data-move="factor"]'),280);
+    find('[data-result]').animate([{opacity:0},{opacity:1}],{duration:270,delay:920,fill:'backwards'});
+  }else{
+    fly(find('[data-decimal]'),find('[data-at="'+pos+'"]'));
+    tones([523,659,784]);
+  }
+}
+
+// В долях 1/d получаем p + a = b + c. Скрываем p либо d у одной дроби.
+function fxSumModel(d,a,b,c,kind,right=false,last=false){
+  const p=b+c-a;
+  const hidden=kind==='den'?[p,'x']:['x',d];
+  const single=fxSimplify(a,d),pair=[fxSimplify(b,d),fxSimplify(c,d)];
+  const mixed=last?[single,hidden]:[hidden,single];
+  const sides=right?[pair,mixed]:[mixed,pair];
+  const reduced=fxSimplify(p,d);
+  const terms=right?[...reduced,...hidden]:[...hidden,...reduced];
+  const prompt=sides.map(side=>side.map(f=>f.join('/')).join(' + ')).join(' = ');
+  return {d,a,b,c,p,kind,right,hidden,sides,single,terms,prompt,answer:kind==='den'?d:p};
+}
+const fxSumExamples=[
+  fxSumModel(6,1,2,3,'num'),
+  fxSumModel(6,3,2,2,'den',false,true),
+  fxSumModel(8,2,3,4,'num',true,true)
+];
+function fxSumLine(m,highlight=false){
+  const show=n=>n==='x'?'<b class="fx-var">x</b>':n;
+  return m.sides.map((side,k)=>{
+    const active=highlight&&k===(m.right?0:1);
+    const math=side.map(([n,d])=>fxFrac(show(n),show(d))).join(' + ');
+    return '<span class="fx-sum-group'+(active?' focus':'')+'">'+math+'</span>';
+  }).join(' = ');
+}
+function fxSumAdd(m){
+  const {d,b,c}=m;
+  return fxFormula(fxFrac(b,d)+' + '+fxFrac(c,d)+' = '+fxFrac(b+c,d));
+}
+function fxSumSubtract(m){
+  const {d,a,b,c,p}=m;
+  const reduced=fxSimplify(p,d);
+  return fxFormula(fxFrac(b+c,d)+' − '+fxFrac(a,d)+' = '+fxFrac(p,d)+(reduced[1]!==d?' = '+fxPretty(reduced):''));
+}
+function fxSumBoard(){
+  const tabs=fxSumExamples.map((m,i)=>`<button type="button" class="fx-tool" aria-pressed="${i===0}" onclick="fxSumGo(this,0,${i})">Пример ${i+1}</button>`).join('');
+  return `<section class="fx fx-sum fx-cross" data-example="0" data-kind="num" data-phase="0">
+    <div class="fx-sum-tabs" role="group" aria-label="Выбери пример">${tabs}</div>
+    <div class="fx-sum-body">${fxSumContent(0,0)}</div></section>`;
+}
+function fxSumContent(i,stage){
+  const m=fxSumExamples[i];
+  const original='<div class="fx-given">'+fxFormula(fxSumLine(m,stage===0))+'</div>';
+  if(stage===3)return original+'<div class="fx-scene">'+fxCrossContent(m.kind,i,0,m)+'</div>';
+  const side=m.right?'слева':'справа';
+  const notes=['Сначала сложи две дроби без x. Общий знаменатель — '+m.d+'.',
+    'Чтобы оставить дробь с x, вычти '+m.single.join('/')+' из обеих частей.',
+    'Осталось по одной дроби с каждой стороны. Теперь умножай по диагоналям.'];
+  const actions=['Сложить '+side,'Вычесть '+m.single.join('/')+' с обеих сторон','Перейти к диагоналям'];
+  const steps=stage===0?'':fxSumAdd(m)+(stage===2?fxSumSubtract(m)+fxFormula(fxEquality(m.terms)):'');
+  return original+'<div class="fx-question">'+notes[stage]+'</div>'+
+    '<div class="fx-sum-work" aria-live="polite">'+steps+'</div>'+
+    `<div class="fx-row"><button type="button" class="fx-tool primary" onclick="fxSumGo(this,${stage+1},${i})">${actions[stage]}</button>
+    ${stage?'<button type="button" class="fx-tool" onclick="fxSumGo(this,0,'+i+')">↻ Сначала</button>':''}</div>`;
+}
+function fxSumGo(button,stage,i){
+  const area=button.closest('.fx-sum');
+  area.dataset.example=i;
+  area.dataset.kind=fxSumExamples[i].kind;
+  area.dataset.phase='0';
+  area.querySelectorAll('.fx-sum-tabs button').forEach((tab,k)=>tab.setAttribute('aria-pressed',String(i===k)));
+  const body=area.querySelector('.fx-sum-body');
+  body.innerHTML=fxSumContent(i,stage);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const target=body.querySelector('.fx-sum-work .fx-math:last-child,.fx-diagram')||body;
+    target.animate([{opacity:.25,transform:'translateY(-13px)'},{opacity:1,transform:'none'}],{duration:380});
+  }
+}
+function fxLessons(){
+  return [
+    {title:'Как устроена дробь',face:'🐿️',chunks:[
+      `<section class="fx">
+        <p>Черта дроби означает деление. <b class="up">Числитель</b> — что делим. <b class="down">Знаменатель</b> — на что делим. Он не может быть нулём.</p>
+        <div class="fx-given">${fxFormula(fxInline('8 + 4','7 − 3'))}</div>
+        <div class="fx-question">Собери дробь из двух выражений.</div>
+        ${fxBoard(['8 + 4','7 − 3'],{hint:'Перенеси сумму наверх, а разность вниз.',
+          success:'Верно! Сначала считаем верх и низ, затем делим.'+fxFormula(fxColor('8 + 4','7 − 3')+' = '+fxColor(12,4)+' = 3')})}
+      </section>`,
+      `<section class="fx"><div class="fx-question">Нажми на числитель и знаменатель. Затем выполни деление.</div>
+        ${fxCompute()}
+        ${studyQuestion('При каком x нельзя вычислить 12 : (x − 3)?','3|4|5','При x = 3 знаменатель равен нулю.','При каком числе x − 3 = 0?')}
+      </section>`
+    ]},
+    {title:'Как найти числитель и знаменатель',face:'🐰',chunks:[fxCrossBoard()]},
+    {title:'Суммы дробей с x',face:'🦉',chunks:[fxSumBoard()]}
+  ];
+}
+
+function fxBank(){
+  const rows=[];
+  function collect(group,prompt,display,ask,why,extra){
+    rows.push({group,prompt,display,ask,why,...extra});
+  }
+  function move(group,prompt,display,ask,cards,why){
+    if(new Set(cards.map(String)).size!==cards.length)return;
+    const answer=group==='build'?'('+cards[0]+') : ('+cards[1]+')':cards[0]+'/'+cards[1];
+    collect(group,prompt,display,ask,why,{answer,cards});
+  }
+  function solve(group,prompt,display,n,d,why,ask='Чему равно значение дробного выражения?'){
+    const ratio=fxSimplify(n,d);
+    collect(group,prompt,display,ask,why+fxFormula(display+' = '+fxPretty(ratio)),{answer:fxString(ratio),ratio});
+  }
+  for(let k=2;k<=9;k++)for(let d=2;d<=8;d++){
+    const a=8+k,b=d,c=2*d+1,e=d-1;
+    const up=a+' + '+b,down=c+' − '+e;
+    // В двух заданиях на перенос даже при смене формы записи примеры разные.
+    if(k%2===0)move('build','('+up+') : ('+down+')','('+up+') : ('+down+')',
+      'Как записать это деление одной дробью? Перенеси выражения целиком, не вычисляя их.',
+      [up,down],'Слева от знака деления стоит числитель. Справа — знаменатель.'+fxFormula(fxColor(up,down)));
+    else move('values','('+up+') / ('+down+')',fxMain(up,down),
+      'Какие числа получатся сверху и снизу? Перенеси оба результата, не сокращая дробь.',
+      [a+b,c-e,a-b,c+e],'Над чертой сумма, под ней разность.'+fxFormula(fxColor(up,down)+' = '+fxColor(a+b,c-e)));
+    solve('basic','('+k+' + 5) / ('+d+' + 1)',fxMain(k+' + 5',d+' + 1'),k+5,d+1,
+      'Числитель равен '+(k+5)+', знаменатель равен '+(d+1)+'. Раздели первое число на второе.');
+    solve('basic','(4 + 3 · '+k+') / ('+(d+5)+' − 3)',fxMain('4 + 3 · '+k,(d+5)+' − 3'),4+3*k,d+2,
+      'Сначала умножь 3 на '+k+'. Прибавь 4 и получишь '+(4+3*k)+'. Знаменатель равен '+(d+2)+'.');
+  }
+  // Одна и та же задача всегда имеет одну ориентацию, даже в новой игре.
+  for(let n=1;n<9;n++)for(let d=n+1;d<=9;d++){
+    if(fxSimplify(n,d)[1]!==d)continue;
+    for(let v=1;v<=18;v++)for(const den of [false,true]){
+      if(v===(den?n:d)||(!den&&v===1))continue;
+      const right=(v+d+n+Math.floor(v/3))%2===1;
+      const unknown=den?[v,'x']:['x',v];
+      const terms=right?[n,d,...unknown]:[...unknown,n,d];
+      const eq=fxEquation(terms);
+      const {factor,product,ratio,a,b}=eq;
+      // Ограничиваем сложность. Ответ — целое число или точная десятичная дробь.
+      if(product>100||ratio[0]>24*ratio[1]||![1,2,4,5].includes(ratio[1]))continue;
+      if(ratio[1]!==1&&product>48)continue;
+      const group=(den?'den':'num')+(right?'Right':'Left')+(ratio[1]===1?'Int':'Frac');
+      const prompt=terms[0]+'/'+terms[1]+' = '+terms[2]+'/'+terms[3];
+      const ask='Чему равен неизвестный '+(den?'знаменатель':'числитель')+' x?';
+      const why='Умножаем по диагоналям.'+
+        fxFormula('x · '+factor+' = '+terms[a]+' · '+terms[b])+
+        fxFormula('x · '+factor+' = '+product)+
+        'Делим обе части на '+factor+'.'+fxQuotient(eq);
+      collect(group,prompt,fxEquality(terms),ask,why,{answer:fxString(ratio),ratio,equation:true,fact:n+'/'+d});
+    }
+  }
+  for(const d of [4,6,8,10])for(let b=1;b<d;b++)for(let c=b;b+c<=d;c++)for(let a=1;a<d;a++){
+    const p=b+c-a;
+    if(p<1||p>=d||p>6||a===b||a===c)continue;
+    for(const kind of ['num','den']){
+      if(kind==='num'&&p===1)continue;
+      const right=(a+b+c+(kind==='den'?1:0))%3===0;
+      const m=fxSumModel(d,a,b,c,kind,right,(b+c)%2===0);
+      const eq=fxEquation(m.terms);
+      const group=right?'sumRight':kind==='num'?'sumNum':'sumDen';
+      const ask='Чему равен x в '+(kind==='den'?'знаменателе':'числителе')+'? Введи целое число.';
+      const why='<div class="fx-sum-work">Складываем дроби без x. Общий знаменатель — '+d+'.'+fxSumAdd(m)+
+        'Вычитаем '+m.single.join('/')+' из обеих частей.'+fxSumSubtract(m)+fxFormula(fxEquality(m.terms))+
+        'Умножаем по диагоналям.'+fxFormula('x · '+eq.factor+' = '+m.terms[eq.a]+' · '+m.terms[eq.b])+
+        fxFormula('x = '+eq.product+' : '+eq.factor+' = '+m.answer)+'</div>';
+      collect(group,m.prompt,fxSumLine(m),ask,why,{answer:String(m.answer),ratio:[m.answer,1],
+        equation:true,sum:true,kind,fact:'sum-'+m.answer});
+    }
+  }
+  return rows;
+}
+function fxSumsRound(topic,previous){
+  const pool=shuffle(topic.bank.filter(r=>r.sum&&!previous.slice(0,topic.count).includes(r.prompt)));
+  const age=r=>previous.includes(r.prompt)?previous.indexOf(r.prompt):Infinity;
+  pool.sort((a,b)=>age(b)-age(a));
+  const bins=['num','den'].flatMap(kind=>[false,true].map(right=>
+    pool.filter(r=>r.kind===kind&&(r.group==='sumRight')===right)));
+  // Не даём одному значению x преобладать только потому, что с ним больше примеров.
+  const uses=new Map(),count=r=>uses.get(r.answer)||0;
+  const pickTask=bin=>{
+    const best=bin.reduce((i,r,j)=>count(r)<count(bin[i])?j:i,0);
+    const [row]=bin.splice(best,1);
+    uses.set(row.answer,count(row)+1);
+    return fxTask(row);
+  };
+  return [0,1,2].flatMap(()=>shuffle(bins.map(pickTask)));
+}
+function fxTask(row){
+  const {prompt,ask,display,why,answer,ratio,cards,equation,sum=false}=row;
+  const label=equation?'<span class="fx-answer-x">x =</span>':'Ответ';
+  const body=cards?fxBoard(cards,{game:true}):
+    '<label class="p-answer">'+label+' <input id="ans" class="box" type="text" inputmode="none" autocomplete="off" maxlength="16" aria-label="Ответ" aria-describedby="fx-question fx-format" placeholder="?"></label>'+
+    '<div class="fx-help" id="fx-format">'+(sum?'':'Для дроби используй / или запятую.')+'</div>';
+  return {type:cards?'fractionDrop':'num',exerciseId:prompt,finalAnswerOnly:true,face:'🦉',q:ask,
+    answer,ratio,equation,sum,wholeOnly:sum,kind:row.kind||(equation?row.group.slice(0,3):null),ans:ratio?ratio[0]/ratio[1]:answer,
+    html:`<section class="fx${sum?' fx-sum-line':''}"><div class="fx-given" role="img" aria-label="${esc(prompt)}">${fxFormula(display)}</div>
+      <div class="fx-question" id="fx-question">${esc(ask)}</div>${body}</section>`,
+    exp:()=>'<div class="explain fx"><b>'+esc(ask)+'</b><div>'+why+'</div></div>'};
 }
 
 /* Часы. Одно значение времени задаёт положение обеих стрелок. */
@@ -3209,6 +4255,7 @@ function mathBank(code){
       });
       break;
     case '6-math-3': return proportionBank();
+    case '6-math-4': return fxBank();
     case '7-math-1':
       pairs(seq(8,2),seq(12,-4),(a,x)=>{
         const b=(a+x)%2===0?3:-5;
