@@ -506,8 +506,7 @@
   .fx-frac>span:first-child{border-bottom:2px solid currentColor}
   .fx-frac.major>span:first-child{border-bottom:4px solid #264756}
   .fx-frac.major>span{padding:.17em .44em}
-  .fx-step,.fx-given{background:#f3f8f2;border-radius:20px;padding:12px clamp(10px,2vw,18px);margin:8px 0 10px}
-  .fx-given{background:#f2f7fc}
+  .fx-given{background:#f2f7fc;border-radius:20px;padding:12px clamp(10px,2vw,18px);margin:8px 0 10px}
   .fx-question{background:#fff3cc;color:#643806;font-weight:700;border-radius:15px;padding:10px 14px;margin:6px 0 10px}
   .fx-row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
   .fx-pool{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px auto}
@@ -539,7 +538,6 @@
   .fx-result{font-weight:bold;text-align:center;background:#e0f3db;border-radius:12px;padding:10px;color:#225236}
   .fx-math .fx-var{display:inline-block;color:#8f379d;background:#f6e8ff;border-radius:8px;min-width:1.28em;padding:0 .12em}
   .fx-math .fx-var.solved{background:#d7f4df;color:#145a34}
-  .fx-cross{text-align:center}
   .fx-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 auto 10px;
     background:#e9f1f5;border-radius:17px;max-width:480px}
   .fx-switch button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:53px;
@@ -551,59 +549,89 @@
   .fx-switch .fx-frac>span{padding:1px 5px}
   .fx-switch button[aria-pressed=true] b{color:#ffe49b}
   .fx-switch .fx-place{width:9px;height:7px;background:currentColor;opacity:.5;display:inline-block;border-radius:2px;vertical-align:middle}
-  .fx-cross .fx-question{padding:8px 10px;display:grid;align-items:center;min-height:3.85em}
-  .fx-diagram{position:relative;display:grid;grid-template-columns:30% 40% 30%;grid-template-rows:1fr 1fr;
-    place-items:center;width:min(100%,320px);height:154px;margin:0 auto;font:700 32px Cambria,Georgia,serif}
+  /* Пошаговый разбор дробей. */
+  .fx-lesson h2{margin:0 0 12px;color:#234737;font-size:clamp(21px,3.8vw,29px);line-height:1.2}
+  .fx-parts{display:flex;gap:6px;margin-bottom:14px}
+  .fx-parts span{flex:1;display:grid;place-items:center;text-align:center;padding:8px 4px;border-radius:12px;
+    background:#e9f1f5;color:#40586b;font:600 clamp(14px,2.1vw,18px)/1.2 "Segoe UI",sans-serif}
+  .fx-parts .current{background:#235e53;color:#fff}
+  .fx-parts .past{background:#cff0d9;color:#22563e}
+  .fx-lesson .who{align-items:center;margin-bottom:10px}
+  .fx-lesson .bubble{min-height:4.2em;display:flex;align-items:center;font-size:clamp(17px,2.8vw,21px)}
+  .fx-theater{border-radius:20px;background:#eef6f1;padding:clamp(8px,2vw,16px);text-align:center;display:flex;flex-direction:column;flex:1}
+  .fx-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.3vh,16px);
+    min-height:clamp(302px,37dvh,385px);padding:6px 0 12px;color:#223d3c}
+  .fx-stage .fx-math{font-size:clamp(23px,4.7vw,34px);gap:.26em;padding:3px 0}
+  .fx-stage:has(.fx-diagram){justify-content:flex-start}
+  .fx-stage:has(>.fx-math:first-child){justify-content:flex-start;padding-top:clamp(10px,3.8dvh,38px)}
+  .fx-stage>.fx-math:first-child{min-height:2.7em}
+  .fx-stage>.fx-math+.fx-math::before{content:'↓';position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 24px/1 "Segoe UI",sans-serif;color:#51786c}
+  .fx-stage>.fx-math+.fx-math{position:relative;margin-top:24px}
+  .fx-stage .fx-frac>span{padding:.1em .23em}
+  .fx-stage .fx-frac.major>span{padding:.14em .42em}
+  .fx-stage .fx-result{width:min(100%,440px);padding:8px 4px;font-size:clamp(18px,2.6vw,23px)}
+  .fx-stage .fx-result .fx-math{font-size:clamp(21px,4vw,27px);margin-bottom:3px}
+  .fx-token{display:inline-block;position:relative;vertical-align:middle;border-radius:8px;white-space:nowrap;line-height:1.24}
+  .fx-token[data-origin]{z-index:2}
+  .fx-blank{display:inline-block;border:2px dashed #88a6b0;background:#ffffffa8;color:#49697b;
+    font:600 clamp(16px,2.6vw,19px) "Segoe UI",sans-serif;border-radius:11px;width:8.7em;padding:6px}
+  .fx-at{font:600 .72em "Segoe UI",sans-serif;margin-left:.5em}
+  .fx-focus{background:#ffe5a0;padding:0 .13em}
+  .fx-green{color:#175836;background:#c4edcd;padding:0 .18em}
+  .fx-caution{color:#8e3d0b;background:#ffecd1;border-radius:14px;font-weight:bold;padding:10px 24px}
+  .fx-playhead{display:flex;align-items:center;gap:12px;margin:6px 2px 12px;font:600 16px "Segoe UI",sans-serif;color:#325749}
+  .fx-track{height:8px;border-radius:8px;flex:1;background:#c4d9d4;overflow:hidden}
+  .fx-track i{display:block;width:100%;height:100%;transform-origin:left;background:#298464}
+  .fx-playbar{display:flex;gap:12px}
+  .fx-playbar .fx-tool{flex:1;min-height:54px;padding:10px 6px;line-height:1.16;font-size:clamp(17px,2.7vw,22px)}
+  .fx-playbar .fx-tool[aria-disabled=true]:not(:disabled){opacity:.7;cursor:default}
+  .fx-extra{font:inherit;color:#145545;background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:7px 0}
+  .fx-playhead{min-height:34px}
+  .fx-lesson button:focus-visible{outline:3px solid #166786;outline-offset:3px}
+  body[data-scene="night"] .fx-lesson h2{color:#ffe59c}
+  body[data-scene="night"] .fx-theater{background:#d6e5f7}
+  body[data-scene="night"] .fx-parts .current{background:#ffe6a4;color:#533610}
+  body[data-scene="night"] .fx-track{background:#acbfd3}
+  .fx-diagram{position:relative;display:grid;grid-template-columns:30% 40% 30%;grid-template-rows:1fr 1fr;flex-shrink:0;
+    place-items:center;width:min(100%,320px);height:150px;font:700 32px Cambria,Georgia,serif}
   .fx-diagram::before,.fx-diagram::after{content:"";position:absolute;top:calc(50% - 2px);width:29%;height:4px;background:#243f52;border-radius:5px}
   .fx-diagram::before{left:.5%}.fx-diagram::after{right:.5%}
   .fx-diagram svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .fx-diagram path{fill:none;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
   .fx-diagram .equals{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#284736;
-    background:#f3f8f2;width:38px;line-height:34px;border-radius:50%}
-  .fx-node{font:inherit;position:relative;min-width:56px;height:53px;padding:2px 6px;border-radius:14px;
-    background:white;border:2px solid #91b4ca;color:#223a40;cursor:pointer;box-shadow:0 3px #a5bfd2}
-  .fx-node:disabled{opacity:1;cursor:default;box-shadow:none}
+    background:#eef6f1;width:38px;line-height:34px;border-radius:50%}
+  .fx-node{font:inherit;position:relative;display:grid;place-items:center;min-width:56px;height:53px;padding:2px 6px;border-radius:14px;
+    background:white;border:2px solid #91b4ca;color:#223a40}
   .fx-node.blue,.fx-product .blue{background:#deefff;color:#124c90;border-color:#528dca}
   .fx-node.amber,.fx-product .amber{background:#ffead3;color:#8b3c05;border-color:#dc8b37}
-  .fx-product{display:flex;align-items:center;justify-content:center;gap:6px;min-height:55px;margin:4px auto;
+  .fx-product{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;
     font:700 clamp(24px,5vw,30px) Cambria,Georgia,serif}
-  .fx-product b{display:inline-grid;place-items:center;min-width:1.52em;min-height:1.6em;border:2px solid transparent;border-radius:11px}
-  .fx-product b.empty{border:2px dashed #acc5c8;color:#55747c;background:#fff}
-  .fx-cross .fx-math{padding:5px 0}
-  .fx-cross .fx-math [data-move]{display:inline-block}
-  .fx-cross [data-move="product"]{color:#8b3c05}
-  .fx-cross [data-move="factor"]{color:#124c90}
-  .fx-cross .fx-tool{min-height:44px}
-  .fx-cross .fx-result{margin-bottom:8px}
-  .fx-cross .fx-warn{color:#943d09}
-  .fx-cross .fx-row{margin-top:8px}
-  .fx-cross .fx-step{padding:6px 9px}
-  .fx-node:not(:disabled):hover{background:#fff3cc}
-  .fx-answer-x{font:700 28px Cambria,Georgia,serif;color:#782b86}
-  .fx-sum-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-  .fx-sum-tabs .fx-tool{font-size:clamp(14px,2.4vw,18px);padding:5px 2px}
-  .fx-sum-line .fx-math,.fx-sum .fx-math,.fx-sum-work .fx-math{gap:.23em;font-size:clamp(21px,6.35vw,30px)}
-  .fx-sum-line .fx-frac>span,.fx-sum .fx-frac>span,.fx-sum-work .fx-frac>span{padding:.1em .23em}
-  .fx-sum-group{display:inline-flex;align-items:center;gap:.22em}
-  .fx-sum-group.focus{background:#ffdf8a;color:#563311;border-radius:12px;padding:3px}
-  .fx-sum .fx-given{margin:5px 0;padding:5px}
-  .fx-sum-work{text-align:center}
-  .fx-feature{background:#f1f8e9;color:#224e38;border:2px solid #bfdbab;border-radius:20px;margin-top:12px;padding:12px}
-  .fx-feature h2{font-size:clamp(20px,3vw,25px);margin:0}
-  .fx-feature .fx-tool{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.15}
-  .fx-feature .fx-math{padding:7px 0}
-  .card:has(.fx-feature) .story{display:none}
-  .card:has(.fx-feature) .big{margin:8px 0}
-  .card:has(.fx-feature) .menu{margin-top:7px}
-  .card:has(.fx-feature) .mi{font-size:40px}
-  .card:has(.fx-feature) .mt{font-size:clamp(22px,3.8vw,30px)}
-  .card:has(.fx-feature) .mcard{padding:10px}
-  @media(max-width:520px){
-    .card:has(.fx-feature) .mcard{display:grid;grid-template-columns:52px 1fr;text-align:left;gap:2px}
-    .card:has(.fx-feature) .mi{grid-row:span 2}
-    .fx-feature{padding:9px 5px}
-    .fx-feature .fx-tool{flex:1;font-size:15px}
+  .fx-product .fx-token{display:inline-grid;place-items:center;min-width:1.52em;min-height:1.6em;border:2px solid transparent;border-radius:11px}
+  @media(max-width:540px),(max-height:750px){
+    .fx-lesson h2{margin-bottom:8px}
+    .fx-lesson .lesson-count{margin-bottom:3px}
+    .fx-parts{gap:4px;margin-bottom:7px}
+    .fx-parts span{padding:5px 3px}
+    .fx-lesson .who{margin-bottom:7px}
+    .fx-lesson .bubble{padding:6px 9px;min-height:5.1em}
+    .fx-stage{min-height:265px;gap:5px}
+    .fx-stage:has(>.fx-math:first-child){padding-top:12px}
+    .fx-stage>.fx-math+.fx-math{margin-top:20px}
+    .fx-stage>.fx-math+.fx-math::before{font-size:20px}
+    .fx-stage .fx-math{font-size:clamp(19px,5.55vw,28px);gap:.22em}
+    .fx-playbar{gap:5px}
+    .fx-playhead{font-size:14px;margin:4px 2px 8px}
+    .fx-playbar .fx-tool{min-height:48px}
   }
+  @media(max-width:380px){
+    .fx-playbar .fx-tool{font-size:16px}
+    .fx-stage .fx-frac>span{padding:.1em .15em}
+  }
+  .fx-answer-x{font:700 28px Cambria,Georgia,serif;color:#782b86}
+  .fx-sum-line .fx-math,.fx-sum-work .fx-math{gap:.23em;font-size:clamp(21px,6.35vw,30px)}
+  .fx-sum-line .fx-frac>span,.fx-sum-work .fx-frac>span{padding:.1em .23em}
+  .fx-sum-group{display:inline-flex;align-items:center;gap:.22em}
+  .fx-sum-work{text-align:center}
   .fx .p-answer input{width:9em}
   .pad.fx-pad{grid-template-columns:repeat(4,1fr);max-width:410px;gap:9px}
   .pad.fx-pad .btn{min-height:44px;font-size:clamp(21px,3.2vw,27px);padding:6px 2px}
@@ -615,7 +643,7 @@
   .card:has(.fx) .tnav{padding-top:12px}
   @media(max-width:440px){
     .fx-work,.fx-pool,.fx-row{gap:7px}
-    .fx-step,.fx-given{padding:9px}
+    .fx-given{padding:9px}
     .fx-item{min-width:51px;padding:5px 9px 5px 6px}
     .fx-tool{padding:6px 9px}
     .fx-math{gap:.23em}
@@ -774,7 +802,7 @@
   body[data-scene="night"] .chunk :is(.learn-fb,.legend){color:#844120}
   body[data-scene="night"] .chunk .learn-fb.good{color:#155a39}
   body[data-scene="night"] .card .bubble{background:#e3eaf9;border-color:#94b1d1;color:#233857}
-  body[data-scene="night"] .card .fx-step,body[data-scene="night"] .fx-diagram .equals{background:#c9daec}
+  body[data-scene="night"] .fx-diagram .equals{background:#d6e5f7}
   body[data-scene="night"] .fx-given{background:#e4edfa}
   body[data-scene="night"] .fx-switch{background:#c3d2e4}
   body[data-scene="night"] .fx-question{background:#f9e4b7}
@@ -1325,6 +1353,7 @@ const schoolLevels = [
 ];
 
 function resetView(){
+  fxStopLesson();
   tasks = null;
   st = null;
   document.querySelectorAll('.overlay').forEach(o => o.remove());
@@ -1441,15 +1470,7 @@ function startScreen(){
     </nav>
     <div class="story">${CUR.story}</div>
     <h1${CUR.longTitle?' class="prop-heading"':''}>${CUR.h1}</h1>
-    <p class="big">${CUR.intro} Что выберешь?</p>
-    ${CUR.fractionLab?`<section class="fx-feature fx-sum-line">
-      <h2>Сложение дробей с x</h2>
-      ${fxFormula(fxSumLine(fxSumExamples[0]))}
-      <div class="fx-row">
-        <a class="fx-tool" href="#class-6/math/4/sums">Разобрать 3 примера</a>
-        <a class="fx-tool primary" href="#class-6/math/4/sums-game">Играть с суммами</a>
-      </div>
-    </section>`:''}
+    <p class="big">${CUR.intro}${CUR.hideChoicePrompt ? '' : ' Что выберешь?'}</p>
     <div class="menu">
       <button class="mcard theory" onclick="openTheory(0)"><span class="mi">📖</span><span class="mt">Учимся</span><span class="ms">${CUR.tsub}</span></button>
       <button class="mcard practice" onclick="begin()"><span class="mi">🎮</span><span class="mt">Играем</span><span class="ms">${count} ${plural(count,['задание','задания','заданий'])} и орешки за ответы</span></button>
@@ -1516,13 +1537,15 @@ const MATH_LESSONS=[
 let LESSONS=MATH_LESSONS;
 let L_i=0,L_k=0;
 function openTheory(i){if(!CUR?.isOpen)return showCatalog();L_i=i;L_k=0;renderTheory();window.scrollTo({top:0})}
-function renderTheory(){const L=LESSONS[L_i],lastLesson=L_i===LESSONS.length-1,allShown=L_k>=L.chunks.length-1;
-  const dots=LESSONS.map((_,i)=>`<span class="dot ${i===L_i?'cur':''}">${i<L_i?'✅':i===L_i?'📖':''}</span>`).join('');
+function lessonDots(){return LESSONS.map((_,i)=>`<span class="dot ${i===L_i?'cur':''}">${i<L_i?'✅':i===L_i?'📖':''}</span>`).join('');}
+function renderTheory(){const L=LESSONS[L_i];
+  if(L.demos)return fxShowLesson();
+  const dots=lessonDots();
+  const lastLesson=L_i===LESSONS.length-1,allShown=L_k>=L.chunks.length-1;
   const body=`<div class="slide"><div class="chunk fresh">${L.chunks[L_k]}</div></div><div class="sdots">${L.chunks.map((_,k)=>`<span class="${k<=L_k?'on':''}"></span>`).join('')}</div>`;
   let nextLabel,nextFn;
   if(!allShown){nextLabel='Дальше 👉';nextFn='theoryNext()'}
   else if(!lastLesson){nextLabel='Следующий урок ➜';nextFn=`openTheory(${L_i+1})`}
-  else if(CUR.fractionLab){nextLabel='Играть с суммами';nextFn='begin(true)'}
   else{nextLabel='Играть! 🎮';nextFn='begin()'}
   app.innerHTML=`<div class="top"><div class="dots">${dots}</div><button class="home" onclick="startScreen()">🏠 В меню</button></div>
    <div class="card"><div class="lesson-count">Урок ${L_i+1} из ${LESSONS.length}${L.chunks.length===1?'':` · Шаг ${L_k+1} из ${L.chunks.length}`}</div>
@@ -1536,6 +1559,7 @@ function theoryNext(){window.scrollTo(0,0);L_k++;tones([660,880]);renderTheory()
 function theoryBack(){window.scrollTo(0,0);if(L_k>0){L_k--;renderTheory()}else{L_i--;L_k=LESSONS[L_i].chunks.length-1;renderTheory()}}
 
 function begin(sumsOnly=false){
+  fxStopLesson();
   if(!CUR?.isOpen)return showCatalog();
   if(!NAME) return nameScreen(()=>begin(sumsOnly));
   tasks=newRound(CUR,sumsOnly);idx=0;nuts=0;results=[];showTask();
@@ -2578,7 +2602,7 @@ const curriculum = {
     },
     {
       icon:'🧩',story:'🐿️ 🧩',name:'Дробные выражения',sub:'дроби и уравнения с x',
-      intro:'Собирай дроби и находи x по диагоналям.',
+      intro:'Вычисляем значения дробных выражений и находим x в числителе или знаменателе.',hideChoicePrompt:true,
       tsub:'Дроби и уравнения с x',count:14,lessonPlan:fxLessons,fractionLab:true,finalAnswerOnly:true,
       roundPlan:['build','values','basic','denLeftInt','numLeftInt','denRightInt','numRightInt',
         'denLeftFrac','numLeftFrac','denRightFrac','numRightFrac','sumNum','sumDen','sumRight'],
@@ -2926,23 +2950,20 @@ function fxFrac(a,b,main=false){
 const fxMain=(a,b)=>fxFrac(a,b,true);
 const fxFormula=body=>'<div class="fx-math">'+body+'</div>';
 const fxColor=(a,b)=>fxMain('<b class="up">'+a+'</b>','<b class="down">'+b+'</b>');
-const fxInline=(a,b)=>'<span class="up">('+a+')</span> : <span class="down">('+b+')</span>';
-function fxBoard(cards,{game=false,hint='',success=''}={}){
+function fxBoard(cards){
   // Первые две карточки составляют ответ. Их позиции в наборе перемешаны.
   const order=shuffle(seq(cards.length,0));
   const tokens=order.map(i=>`<button type="button" class="fx-item" data-card="${i}" aria-pressed="false"
     onclick="fxSelect(this)" onpointerdown="fxGrab(this,event)">${esc(String(cards[i]))}</button>`).join('');
   const slot=(i,name)=>`<button class="fx-slot" type="button" data-place="${i}" data-label="${name}" onclick="fxPlace(this)">${name}</button>`;
-  return `<div class="fx-board" data-play="${game}">
+  return `<div class="fx-board">
     <div class="fx-help">Перетащи карточку или нажми на неё, а затем на нужное место.</div>
     <div class="fx-pool">${tokens}</div>
     <div class="fx-work"><div class="fx-sockets">${slot(0,'Числитель')}${slot(1,'Знаменатель')}</div></div>
     <div class="fx-row">
-      ${game?'':'<button type="button" class="fx-tool" onclick="fxHint(this)">Подсказка</button>'}
       <button type="button" class="fx-tool" onclick="fxReset(this)">↻ Заново</button>
     </div>
     <div class="fx-feedback" role="status"></div>
-    ${game?'':'<template class="fx-clue">'+hint+'</template><template class="fx-success">'+success+'</template>'}
   </div>`;
 }
 const fxCards=board=>Array.from(board.querySelectorAll('.fx-item'));
@@ -2953,10 +2974,6 @@ function fxFeedback(board,html,good=false){
   const fb=board.querySelector('.fx-feedback');
   fb.classList.toggle('good',good);
   fb.innerHTML=html;
-}
-function fxHint(button){
-  const board=button.closest('.fx-board');
-  fxFeedback(board,board.querySelector('.fx-clue').innerHTML);
 }
 function fxSelect(button){
   const board=button.closest('.fx-board');
@@ -2978,7 +2995,7 @@ function fxPaint(board,values){
     slot.setAttribute('aria-label',slot.dataset.label+(card?' '+card.textContent+'. Нажми, чтобы убрать.':''));
   });
   fxFeedback(board,'');
-  if(board.dataset.play==='true')document.getElementById('fb').innerHTML='';
+  document.getElementById('fb').innerHTML='';
 }
 function fxReset(button){
   fxPaint(button.closest('.fx-board'),['','']);
@@ -2999,11 +3016,6 @@ function fxPlace(slot,card){
   values[i]=card?card.dataset.card:'';
   fxPaint(board,values);
   fxMoveFrom(from,slot);
-  if(board.dataset.play==='true'||values.includes(''))return;
-  if(fxRight(values)){
-    fxFeedback(board,board.querySelector('.fx-success').innerHTML,true);
-    tones([523,659,784]);
-  }else fxFeedback(board,'Пока не совпало. Нажми на карточку в дроби, чтобы вернуть её, и попробуй снова. '+board.querySelector('.fx-clue').innerHTML);
 }
 function fxGrab(card,event){
   if(!event.isPrimary||event.button!==0||card.disabled)return;
@@ -3113,25 +3125,48 @@ function fxFillAnswer(task,box){
   spot.closest('.fx-given').setAttribute('aria-label',task.exerciseId.replace('x',value));
   fxMoveFrom(from,spot);
 }
-function fxCompute(){
-  const parts=['6 + 3 · 2','9 − 5'];
-  return `<div class="fx-step">
-    <div class="fx-work">${fxFormula(fxColor(parts[0],parts[1]))}
-    <span aria-hidden="true">⟶</span><div class="fx-sockets">${parts.map((part,i)=>`<button class="fx-slot filled" type="button" aria-label="Вычислить ${i?'знаменатель':'числитель'}" onclick="fxEvaluate(this,${i})">${part}</button>`).join('')}</div></div>
-    <div class="fx-feedback" role="status"></div><div class="fx-row">
-    <button class="fx-tool primary" type="button" onclick="fxEvaluate(this,2)">Выполнить деление</button>
-    <button class="fx-tool" type="button" onclick="this.closest('.fx-step').outerHTML=fxCompute()">↻ Заново</button></div></div>`;
+// Учимся. Каждая строка показа содержит готовое объяснение и математическую запись.
+// Метка числа сохраняется при переходе между строками. Копии получают адрес источника.
+function fxToken(key,body,color='',from=''){
+  return `<span class="fx-token ${color}" data-key="${key}"${from?' data-origin="'+from+'"':''}>${body}</span>`;
 }
-function fxEvaluate(button,i){
-  const area=button.closest('.fx-step'), slots=fxSlots(area);
-  if(i<2){
-    button.textContent=i?4:12;
-    button.disabled=true;
-    fxFeedback(area,i?'Знаменатель равен 9 − 5 = 4. Делить на 4 можно.':'Сначала 3 · 2 = 6. Потом 6 + 6 = 12. Это числитель.',true);
-  }else if(slots.every(b=>b.disabled)){
-    fxFeedback(area,fxFormula(fxColor(12,4)+' = 12 : 4 = 3')+'Проверим. Если умножить 3 на 4, вернётся 12.',true);
-  }else fxFeedback(area,'Сначала нажми на оба выражения над и под чертой.');
+const fxFrame=(note,html)=>({note,html});
+const fxAnswer=body=>'<div class="fx-result">'+body+'</div>';
+function fxBasics(){
+  const upper=(s,from)=>fxToken('up',s,'up',from);
+  const lower=(s,from)=>fxToken('down',s,'down',from);
+  const given=fxFormula(fxToken('sum','(8 + 4)','up')+' : '+fxToken('diff','(7 − 3)','down'));
+  const fraction=(n,d)=>fxFormula(fxMain(n,d));
+  const empty=label=>'<span class="fx-blank">'+label+'</span>';
+  const divide=fxFormula(fxMain(upper(12),lower(4))+' = '+fxToken('u12',12,'up','up')+' : '+
+    fxToken('d4',4,'down','down')+' = '+fxToken('answer',3,'fx-green'));
+  const start=fxFormula(fxColor('6 + 3 · 2','9 − 5'));
+  const atThree=fxFormula(fxMain(12,fxToken('divisor','x − 3','down'))+'<span class="fx-at">при x = '+fxToken('three',3,'up')+'</span>');
+  return [
+    {label:'Черта дроби',frames:[
+      fxFrame('Черта дроби означает деление. Запишем этот пример в виде дроби.',given+fraction(empty('Числитель'),empty('Знаменатель'))),
+      fxFrame('Делим сумму 8 + 4. Пишем её над чертой. Это числитель.',given+fraction(upper('8 + 4','sum'),empty('Знаменатель'))),
+      fxFrame('Делим на разность 7 − 3. Пишем её под чертой. Это знаменатель.',given+fraction(upper('8 + 4'),lower('7 − 3','diff'))),
+      fxFrame('Вычисляем числитель. Сумма 8 и 4 равна 12.',given+fraction(upper(12),lower('7 − 3'))),
+      fxFrame('Вычисляем знаменатель. Из 7 вычитаем 3 и получаем 4.',given+fraction(upper(12),lower(4))),
+      fxFrame('Теперь делим числитель на знаменатель. Получаем 3.',given+divide+fxAnswer('Ответ — 3'))
+    ]},
+    {label:'Порядок действий',frames:[
+      fxFrame('В числителе два действия. Сначала выполняем умножение.',fraction(upper('6 + '+fxToken('mul','3 · 2','fx-focus')),lower('9 − 5'))),
+      fxFrame('Трижды два — шесть. Вместо произведения записываем 6.',start+fraction(upper('6 + '+fxToken('six',6,'fx-focus','mul')),lower('9 − 5'))),
+      fxFrame('Теперь складываем 6 и 6. В числителе получилось 12.',start+fraction(upper(12),lower('9 − 5'))),
+      fxFrame('В знаменателе из 9 вычитаем 5. Получаем 4.',start+fraction(upper(12),lower(4))),
+      fxFrame('Делим 12 на 4. Проверяем ответ умножением.',start+divide+fxAnswer('3 · 4 = 12  ✓'))
+    ]},
+    {label:'Деление на ноль',frames:[
+      fxFrame('Знаменатель не может равняться нулю. Посмотрим, что произойдёт при x = 3.',atThree),
+      fxFrame('Подставляем 3 вместо x в знаменатель.',atThree+fraction(12,fxToken('sub3',3,'up','three')+' − 3')),
+      fxFrame('В знаменателе получается ноль. На ноль делить нельзя, поэтому x = 3 не подходит.',atThree+
+        fxFormula('3 − 3 = '+fxToken('zero',0,'down','sub3'))+'<div class="fx-caution">Здесь x ≠ 3</div>')
+    ]}
+  ];
 }
+
 
 // Сначала левая дробь сверху вниз, затем правая. Индексы по диагонали дают в сумме 3.
 function fxEquation(terms){
@@ -3159,14 +3194,9 @@ const fxExamples={
 function fxSwitchBar(kind){
   const blank='<i class="fx-place"></i>';
   return `<div class="fx-switch" role="group" aria-label="Где находится x?">
-      <button type="button" aria-pressed="${kind==='num'}" aria-label="x в числителе" onclick="fxSwitch(this,'num')">${fxFrac('<b>x</b>',blank)} Числитель</button>
-      <button type="button" aria-pressed="${kind==='den'}" aria-label="x в знаменателе" onclick="fxSwitch(this,'den')">${fxFrac(blank,'<b>x</b>')} Знаменатель</button>
+      <button type="button" aria-pressed="${kind==='num'}" aria-label="x в числителе" onclick="fxGameSwitch('num')">${fxFrac('<b>x</b>',blank)} Числитель</button>
+      <button type="button" aria-pressed="${kind==='den'}" aria-label="x в знаменателе" onclick="fxGameSwitch('den')">${fxFrac(blank,'<b>x</b>')} Знаменатель</button>
     </div>`;
-}
-function fxCrossBoard(){
-  return `<section class="fx fx-cross" data-kind="den" data-example="0" data-phase="0">
-    ${fxSwitchBar('den')}
-    <div class="fx-scene">${fxCrossContent('den',0,0)}</div></section>`;
 }
 // Переставляем два ещё не проверенных задания. Состав раунда и счёт не меняются.
 function fxGameSwitch(kind){
@@ -3180,112 +3210,48 @@ function fxGameSwitch(kind){
   document.getElementById('fb').innerHTML='';
   fxMoveFrom(from,document.querySelector('#main .fx-var'));
 }
-function fxSwitch(button,kind){
-  const area=button.closest('.fx-cross');
-  if(!area)return fxGameSwitch(kind);
-  if(area.dataset.kind===kind)return;
-  const i=Number(area.dataset.example);
-  const from=area.querySelector('[data-at="'+fxExamples[area.dataset.kind][i].indexOf('x')+'"]').getBoundingClientRect();
-  area.dataset.kind=kind;
-  area.dataset.phase='0';
-  area.querySelectorAll('.fx-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  area.querySelector('.fx-scene').innerHTML=fxCrossContent(kind,i,0);
-  fxMoveFrom(from,area.querySelector('.fx-node.blue'));
-}
 function fxCrossContent(kind,i,phase,sum=null){
-  const terms=sum?sum.terms:fxExamples[kind][i],eq=fxEquation(terms);
-  const {pos,mate,a,b,factor,product,decimal}=eq;
-  const where=['Числитель слева','Знаменатель слева','Числитель справа','Знаменатель справа'];
+  const terms=sum?sum.terms:fxExamples[kind][i];
+  const {pos,mate,a,b,factor,product,decimal}=fxEquation(terms);
   const coords=['15 25','15 75','85 25','85 75'];
-  const line=(from,to,color)=>`<path pathLength="1" stroke="${color}" d="M ${coords[from]} L ${coords[to]}"/>`;
-  const numbers=terms.map((v,k)=>{
+  const line=(from,to,color,n)=>`<path pathLength="1" stroke="${color}" d="M ${coords[from]} L ${coords[to]}"${phase===n?' data-draw':''}/>`;
+  const cells=terms.map((v,k)=>{
     const value=phase===5&&k===pos?decimal:v;
-    const blue=k===pos||k===mate&&phase>=1;
-    const amber=!blue&&phase>=2;
-    return `<button type="button" class="fx-node ${blue?'blue':amber?'amber':''}" data-at="${k}"
-      style="grid-row:${k%2+1};grid-column:${k<2?1:3}" aria-label="${where[k]}, ${value}"
-      onclick="fxCrossPick(this,${k})" ${blue||amber?'disabled':''}>${value}</button>`;
+    const color=k===pos||k===mate&&phase>=1?'blue':phase>=2?'amber':'';
+    const source=phase===5&&k===pos?'decimal':sum&&phase===0?'eq'+k:'';
+    return `<span class="fx-node ${color}" style="grid-row:${k%2+1};grid-column:${k<2?1:3}">${fxToken('cell'+k,value,'',source)}</span>`;
   }).join('');
-  const token=(k,ready,cls)=>ready?`<b class="${cls}" data-term="${k}">${terms[k]}</b>`:'<b class="empty">?</b>';
-  const left=token(pos,phase>0,'blue')+' · '+token(mate,phase>0,'blue');
-  const right=phase>=3?`<b class="amber" data-total>${product}</b>`:token(a,phase>=2,'amber')+' · '+token(b,phase>=2,'amber');
-  const note=[
-    'Нажми на число по диагонали от x.'+(kind==='den'?' Помни, что x ≠ 0.':''),
-    'Нажми на любое из двух оставшихся чисел.',
-    'Произведения по диагоналям равны. Вычисли правую часть.',
-    'Чтобы оставить x, раздели обе части на '+factor+'.',
-    'Подставь ответ вместо x и проверь обе диагонали.',
-    'Подставили '+decimal+' вместо x. Произведения равны!'
-  ][phase];
-  const next=['','','Умножить '+terms[a]+' на '+terms[b],'Разделить на '+factor,'Подставить и проверить',''][phase];
-  return `<div class="fx-question" role="status">${note}</div>
-    <div class="fx-step">
-      <div class="fx-diagram">
-        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-          ${phase>=1?line(pos,mate,'#2269b3'):''}${phase>=2?line(a,b,'#ce6516'):''}
-        </svg>
-        <span class="equals">=</span>${numbers}
-      </div>
-      <div class="fx-product">${left} = ${right}</div>
-      ${phase>=4?fxQuotient(eq):''}
-    </div>
-    ${phase===5?`<div class="fx-result"><span class="up">${decimal} · ${factor}</span> = ${product} &nbsp; ✓ &nbsp; <span class="down">${terms[a]} · ${terms[b]}</span> = ${product}</div>`:''}
-    <div class="fx-row">
-      ${!sum&&(phase===0||phase===5)?'<button type="button" class="fx-tool" onclick="fxCrossPick(this,-2)">Ещё пример</button>':''}
-      ${sum&&phase===5?'<button type="button" class="fx-tool primary" onclick="fxSumGo(this,0,'+((i+1)%fxSumExamples.length)+')">Ещё пример</button>':''}
-      ${next?`<button type="button" class="fx-tool primary" onclick="fxCrossPick(this)">${next}</button>`:''}
-      ${phase?'<button type="button" class="fx-tool" onclick="fxCrossPick(this,-1)">↻ Сначала</button>':''}
-    </div>`;
+  const diagram=`<div class="fx-diagram">
+    <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+      ${phase>=1?line(pos,mate,'#2269b3',1):''}${phase>=2?line(a,b,'#ce6516',2):''}
+    </svg>
+    <span class="equals">=</span>${cells}
+  </div>`;
+  const term=(k,step,color)=>fxToken('term'+k,terms[k],color,phase===step?'cell'+k:'');
+  const left=term(pos,1,'blue')+' · '+term(mate,1,'blue');
+  const right=phase>=3?fxToken('total',product,'amber'):
+    term(a,2,'amber')+' · '+term(b,2,'amber');
+  const equation=phase===0?'':`<div class="fx-product">${left}${phase>1?' = '+right:''}</div>`;
+  const result=phase===4?fxFormula('x = '+fxFrac(fxToken('dividend',product,'down','total'),fxToken('factor',factor,'up','term'+mate))+
+    ' = '+fxToken('decimal',decimal,'fx-green')):'';
+  const check=phase!==5?'':fxAnswer(fxFormula(fxToken('checked',decimal+' · '+factor,'up')+' = '+fxToken('other',terms[a]+' · '+terms[b],'down'))+
+    `<b>${product} = ${product} &nbsp; ✓ &nbsp; x = ${decimal}</b>`);
+  return diagram+(phase===5?check:equation+result);
 }
-function fxCrossPick(button,at){
-  const area=button.closest('.fx-cross'),kind=area.dataset.kind;
-  let i=Number(area.dataset.example),phase=Number(area.dataset.phase);
-  const sum=area.classList.contains('fx-sum')?fxSumExamples[i]:null;
-  if(sum&&at===-1)return fxSumGo(button,0,i);
-  const eq=fxEquation(sum?sum.terms:fxExamples[kind][i]);
-  const {pos,mate,a,b}=eq;
-  if(phase===0&&at!==-2&&at!==mate){
-    const note=area.querySelector('.fx-question');
-    note.classList.add('fx-warn');
-    note.textContent='Выбери число в другой дроби '+(pos%2?'над чертой.':'под чертой.');
-    return;
-  }
-  if(at===-1)phase=0;
-  else if(at===-2){i=(i+1)%fxExamples[kind].length;phase=0}
-  else phase++;
-  area.dataset.phase=phase;
-  area.dataset.example=i;
-  area.querySelector('.fx-scene').innerHTML=fxCrossContent(kind,i,phase,sum);
-  if(sum&&phase===5){
-    const spot=area.querySelector('.fx-given .fx-var');
-    spot.textContent=eq.decimal;
-    spot.classList.add('solved');
-  }
-  if(!phase||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const find=s=>area.querySelector(s);
-  function fly(from,to,delay=0){
-    const start=from.getBoundingClientRect(),end=to.getBoundingClientRect();
-    const x=start.left+start.width/2-end.left-end.width/2;
-    const y=start.top+start.height/2-end.top-end.height/2;
-    to.animate([{transform:'translate('+x+'px,'+y+'px)',opacity:0},
-      {transform:'translate('+(x*.85)+'px,'+(y*.85)+'px)',opacity:1,offset:.21},
-      {transform:'translate(0,0)',opacity:1}],{duration:680,delay,easing:'ease-in-out',fill:'backwards'});
-  }
-  if(phase<=2){
-    find('svg path:last-child').animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:470});
-    const pair=phase===1?[pos,mate]:[a,b];
-    pair.forEach((k,j)=>fly(find('[data-at="'+k+'"]'),find('[data-term="'+k+'"]'),420+j*190));
-  }else if(phase===3){
-    find('[data-total]').animate([{transform:'scale(.55)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:520});
-  }else if(phase===4){
-    fly(find('[data-total]'),find('[data-move="product"]'));
-    fly(find('[data-term="'+mate+'"]'),find('[data-move="factor"]'),280);
-    find('[data-result]').animate([{opacity:0},{opacity:1}],{duration:270,delay:920,fill:'backwards'});
-  }else{
-    fly(find('[data-decimal]'),find('[data-at="'+pos+'"]'));
-    tones([523,659,784]);
-  }
+function fxDiagonalSteps(kind,i,sum=null){
+  const terms=sum?sum.terms:fxExamples[kind][i];
+  const {a,b,factor,product,decimal}=fxEquation(terms);
+  const rule=kind==='den'?'Ищем знаменатель x. Он не может равняться нулю.':'Ищем числитель x. Он записан над чертой.';
+  return [
+    rule+' Перемножим числа по диагоналям.',
+    `На синей диагонали стоят x и ${factor}. Умножаем их друг на друга.`,
+    `У равных дробей произведения по диагоналям равны. Записываем ${terms[a]} · ${terms[b]} справа.`,
+    `Умножаем ${terms[a]} на ${terms[b]}. Получаем ${product}.`,
+    `Чтобы найти x, делим обе части на ${factor}. Получаем ${decimal}.`,
+    `Подставляем ${decimal} вместо x. На обеих диагоналях получилось ${product}. Ответ верный!`
+  ].map((text,phase)=>fxFrame(text,fxCrossContent(kind,i,phase,sum)));
 }
+
 
 // В долях 1/d получаем p + a = b + c. Скрываем p либо d у одной дроби.
 function fxSumModel(d,a,b,c,kind,right=false,last=false){
@@ -3304,12 +3270,11 @@ const fxSumExamples=[
   fxSumModel(6,3,2,2,'den',false,true),
   fxSumModel(8,2,3,4,'num',true,true)
 ];
-function fxSumLine(m,highlight=false){
+function fxSumLine(m){
   const show=n=>n==='x'?'<b class="fx-var">x</b>':n;
-  return m.sides.map((side,k)=>{
-    const active=highlight&&k===(m.right?0:1);
+  return m.sides.map(side=>{
     const math=side.map(([n,d])=>fxFrac(show(n),show(d))).join(' + ');
-    return '<span class="fx-sum-group'+(active?' focus':'')+'">'+math+'</span>';
+    return '<span class="fx-sum-group">'+math+'</span>';
   }).join(' = ');
 }
 function fxSumAdd(m){
@@ -3321,58 +3286,228 @@ function fxSumSubtract(m){
   const reduced=fxSimplify(p,d);
   return fxFormula(fxFrac(b+c,d)+' − '+fxFrac(a,d)+' = '+fxFrac(p,d)+(reduced[1]!==d?' = '+fxPretty(reduced):''));
 }
-function fxSumBoard(){
-  const tabs=fxSumExamples.map((m,i)=>`<button type="button" class="fx-tool" aria-pressed="${i===0}" onclick="fxSumGo(this,0,${i})">Пример ${i+1}</button>`).join('');
-  return `<section class="fx fx-sum fx-cross" data-example="0" data-kind="num" data-phase="0">
-    <div class="fx-sum-tabs" role="group" aria-label="Выбери пример">${tabs}</div>
-    <div class="fx-sum-body">${fxSumContent(0,0)}</div></section>`;
-}
 function fxSumContent(i,stage){
-  const m=fxSumExamples[i];
-  const original='<div class="fx-given">'+fxFormula(fxSumLine(m,stage===0))+'</div>';
-  if(stage===3)return original+'<div class="fx-scene">'+fxCrossContent(m.kind,i,0,m)+'</div>';
-  const side=m.right?'слева':'справа';
-  const notes=['Сначала сложи две дроби без x. Общий знаменатель — '+m.d+'.',
-    'Чтобы оставить дробь с x, вычти '+m.single.join('/')+' из обеих частей.',
-    'Осталось по одной дроби с каждой стороны. Теперь умножай по диагоналям.'];
-  const actions=['Сложить '+side,'Вычесть '+m.single.join('/')+' с обеих сторон','Перейти к диагоналям'];
-  const steps=stage===0?'':fxSumAdd(m)+(stage===2?fxSumSubtract(m)+fxFormula(fxEquality(m.terms)):'');
-  return original+'<div class="fx-question">'+notes[stage]+'</div>'+
-    '<div class="fx-sum-work" aria-live="polite">'+steps+'</div>'+
-    `<div class="fx-row"><button type="button" class="fx-tool primary" onclick="fxSumGo(this,${stage+1},${i})">${actions[stage]}</button>
-    ${stage?'<button type="button" class="fx-tool" onclick="fxSumGo(this,0,'+i+')">↻ Сначала</button>':''}</div>`;
-}
-function fxSumGo(button,stage,i){
-  const area=button.closest('.fx-sum');
-  area.dataset.example=i;
-  area.dataset.kind=fxSumExamples[i].kind;
-  area.dataset.phase='0';
-  area.querySelectorAll('.fx-sum-tabs button').forEach((tab,k)=>tab.setAttribute('aria-pressed',String(i===k)));
-  const body=area.querySelector('.fx-sum-body');
-  body.innerHTML=fxSumContent(i,stage);
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const target=body.querySelector('.fx-sum-work .fx-math:last-child,.fx-diagram')||body;
-    target.animate([{opacity:.25,transform:'translateY(-13px)'},{opacity:1,transform:'none'}],{duration:380});
+  const m=fxSumExamples[i],{d,a,b,c,p,right,single,hidden,sides}=m;
+  const [u,v]=sides[right?0:1];
+  const known=right?'слева':'справа';
+  const solved=stage===5;
+  const answer=fxToken('solution',m.answer,'fx-green','cell'+m.terms.indexOf('x'));
+  const original=fxFormula(sides.map(side=>side.map(f=>{
+    const key=f===hidden?'unknown':f===single?'single':f===u?'first':'second';
+    const color=(stage<=2&&[u,v].includes(f))?'up':stage===3&&f===single?'down':'';
+    return fxToken(key,fxFrac(...f.map(n=>n==='x'?(solved?answer:'<b class="fx-var">x</b>'):n)),color);
+  }).join(' + ')).join(' = '));
+  const split=(f,key)=>{
+    const k=d/f[1];
+    return fxToken(key+'Expanded',k===1?fxFrac(...f):fxFrac(f[0]+' · '+k,f[1]+' · '+k),'up',key);
+  };
+  const total=fxToken('totalSum',fxFrac(b+c,d),'up');
+  const deduct=fxToken('subtract',fxFrac(a,d),'down','single');
+  const same=fxToken('same',fxFrac(a,d),'down','single');
+  const other=total+' − '+deduct;
+  const copy=fxToken('copy',fxFrac(...hidden.map(n=>n==='x'?'<b class="fx-var">x</b>':n)),'','unknown');
+  const mixed=(sides[right?1:0][0]===hidden?copy+' + '+same:same+' + '+copy)+' − '+fxToken('minus',fxFrac(a,d),'down','single');
+  const reduced=fxSimplify(p,d);
+  const eq=m.terms.map((n,k)=>fxToken('eq'+k,n,n==='x'?'fx-var':''));
+  const pair=k=>fxToken('pair'+k,fxMain(eq[k],eq[k+1]),'',k===(right?2:0)?'copy':'totalSum');
+  switch(stage){
+    case 0:return fxFrame(`Сначала складываем две дроби без x. Они стоят ${known}. Общий знаменатель — ${d}.`,original);
+    case 1:return fxFrame(`Получаем знаменатель ${d}. В каждой дроби умножаем верх и низ на одно и то же число.`,
+      original+fxFormula(split(u,'first')+' + '+split(v,'second')));
+    case 2:return fxFrame(`Складываем числители. Получаем ${b} + ${c} = ${b+c}. Знаменатель ${d} не меняется.`,original+
+      fxFormula(fxToken('b',fxFrac(b,d),'up','firstExpanded')+' + '+fxToken('c',fxFrac(c,d),'up','secondExpanded')+' = '+total));
+    case 3:return fxFrame(`Вычитаем ${single.join('/')} из обеих частей равенства.${a!==single[0]?' Для этого запишем '+single.join('/')+' как '+a+'/'+d+'.':''}`,
+      original+fxFormula(right?other+' = '+mixed:mixed+' = '+other));
+    case 4:return fxFrame(`${a}/${d} − ${a}/${d} = 0. ${right?'Справа':'Слева'} остаётся дробь с x.`+
+      (reduced[1]!==d?` Дробь ${p}/${d} сокращаем на ${d/reduced[1]}.`:''),fxSumSubtract(m)+fxFormula(pair(0)+' = '+pair(2)));
+    case 5:return fxFrame(`Подставляем ${m.answer} в исходный пример. Обе суммы равны ${b+c}/${d}.`,
+      original+fxFormula(fxFrac(b+c,d)+' = '+fxFrac(b+c,d))+fxAnswer('Ответ — x = '+m.answer+'  ✓'));
   }
 }
 function fxLessons(){
   return [
-    {title:'Как устроена дробь',face:'🐿️',chunks:[
-      `<section class="fx">
-        <p>Черта дроби означает деление. <b class="up">Числитель</b> — что делим. <b class="down">Знаменатель</b> — на что делим. Он не может быть нулём.</p>
-        <div class="fx-given">${fxFormula(fxInline('8 + 4','7 − 3'))}</div>
-        <div class="fx-question">Собери дробь из двух выражений.</div>
-        ${fxBoard(['8 + 4','7 − 3'],{hint:'Перенеси сумму наверх, а разность вниз.',
-          success:'Верно! Сначала считаем верх и низ, затем делим.'+fxFormula(fxColor('8 + 4','7 − 3')+' = '+fxColor(12,4)+' = 3')})}
-      </section>`,
-      `<section class="fx"><div class="fx-question">Нажми на числитель и знаменатель. Затем выполни деление.</div>
-        ${fxCompute()}
-        ${studyQuestion('При каком x нельзя вычислить 12 : (x − 3)?','3|4|5','При x = 3 знаменатель равен нулю.','При каком числе x − 3 = 0?')}
-      </section>`
-    ]},
-    {title:'Как найти числитель и знаменатель',face:'🐰',chunks:[fxCrossBoard()]},
-    {title:'Суммы дробей с x',face:'🦉',chunks:[fxSumBoard()]}
+    {title:'Как устроена дробь',face:'🐿️',demos:fxBasics()},
+    {title:'Как найти числитель и знаменатель',face:'🐰',demos:fxPair(0)},
+    {title:'Суммы дробей с x',face:'🦉',demos:fxSumExamples.map((m,i)=>({
+      label:'Пример '+(i+1),frames:[
+        ...[0,1,2,3,4].map(stage=>fxSumContent(i,stage)),
+        ...fxDiagonalSteps(m.kind,i,m),fxSumContent(i,5)
+      ]
+    }))}
   ];
+}
+function fxPair(variant){
+  return [{label:'x в знаменателе',frames:fxDiagonalSteps('den',variant)},
+    {label:'x в числителе',frames:fxDiagonalSteps('num',variant)}];
+}
+
+// Один шаг — одно преобразование. Нумерация сквозная, в том числе на границах уроков.
+function fxSteps(lessons,startAt=0){
+  function group(demos,lesson,variant=0){
+    return demos.flatMap(({frames},part)=>frames.map((frame,step)=>({
+      ...frame,lesson,variant,part,step,demos
+    })));
+  }
+  const frames=lessons.flatMap((lesson,i)=>group(lesson.demos,i));
+  let index=frames.findIndex(f=>f.lesson===startAt);
+  return {
+    get current(){return frames[index]},
+    get first(){return index===0},
+    get last(){return index===frames.length-1},
+    get canAdd(){
+      return frames[index].lesson===1&&frames[index+1]?.lesson===2&&
+        frames[index].variant+1<fxExamples.den.length;
+    },
+    more(){
+      if(!this.canAdd)return;
+      const variant=frames[index].variant+1;
+      frames.splice(index+1,0,...group(fxPair(variant),1,variant));
+    },
+    next(){if(!this.last)index++},
+    back(){if(!this.first)index--}
+  };
+}
+
+function fxPaintFrame(stage,frame){
+  const read=()=>Array.from(stage.querySelectorAll('[data-key]'));
+  const old=new Map(read().map(el=>[el.dataset.key,{box:el.getBoundingClientRect(),value:el.textContent}]));
+  stage.innerHTML=frame.html;
+  const animations=[];
+  function animate(el,frames,duration,delay=0){
+    const anim=el.animate(frames,{duration,delay,easing:'ease-in-out',fill:'backwards'});
+    anim.pause();
+    animations.push(anim);
+  }
+  const line=stage.querySelector('[data-draw]');
+  if(line)animate(line,[{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],620);
+  let delay=line?500:100;
+  const targets=read().map(el=>({el,box:el.getBoundingClientRect()}));
+  for(const {el,box} of targets){
+    const {key,origin}=el.dataset;
+    const source=old.get(origin||key);
+    if(source&&origin){
+      const start=source.box;
+      const dx=start.left+start.width/2-box.left-box.width/2;
+      const dy=start.top+start.height/2-box.top-box.height/2;
+      animate(el,[
+        {transform:`translate(${dx}px,${dy}px) scale(1.05)`,opacity:.35},
+        {transform:`translate(${dx*.54}px,${dy*.54-12}px) scale(1.18)`,opacity:1,background:'#ffdf81'},
+        {transform:'translate(0,0)',opacity:1}
+      ],960,delay);
+      delay+=170;
+    }else if(key==='decimal'||key==='answer'||(!source&&key==='total')||source&&source.value!==el.textContent){
+      animate(el,[{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1.18)'},{opacity:1,transform:'scale(1)'}],
+        600,key==='decimal'||key==='answer'?1050:160);
+    }
+  }
+  return animations;
+}
+
+// Анимация соединяет только две соседние записи. Её конец никогда не меняет шаг.
+function fxAnimateStep(stage,from,to,reverse,settled){
+  const before=reverse?to:from,after=reverse?from:to;
+  if(reverse)stage.innerHTML=before.html;
+  const clips=fxPaintFrame(stage,after);
+  if(!clips.length){
+    stage.innerHTML=to.html;
+    return null;
+  }
+  const duration=Math.max(...clips.map(a=>a.effect.getComputedTiming().endTime));
+  let time=reverse?duration:0,sign=reverse?-1:1,previous=null,id;
+  const seek=()=>{for(const clip of clips)clip.currentTime=time};
+  function tick(now){
+    if(!stage.isConnected)return;
+    if(previous!==null)time=Math.min(duration,Math.max(0,time+sign*(now-previous)));
+    previous=now;
+    seek();
+    if(time===(sign<0?0:duration)){
+      stage.innerHTML=sign<0?before.html:after.html;
+      settled();
+    }else id=requestAnimationFrame(tick);
+  }
+  seek();
+  id=requestAnimationFrame(tick);
+  return {
+    get direction(){return sign},
+    reverse(){sign=-sign},
+    cancel(){cancelAnimationFrame(id)}
+  };
+}
+
+let fxStopLesson=()=>{};
+function fxShowLesson(){
+  fxStopLesson();
+  const sequence=fxSteps(LESSONS,L_i);
+  const initial=sequence.current;
+  app.innerHTML=`<div class="top"><div class="dots"></div><button class="home" onclick="startScreen()">🏠 В меню</button></div>
+    <div class="card fx-lesson">
+      <div class="lesson-count">Урок ${L_i+1} из ${LESSONS.length}</div>
+      <h2>${LESSONS[L_i].title}</h2>
+      <div class="fx-parts"></div>
+      <div class="who"><div class="face" aria-hidden="true">${LESSONS[L_i].face}</div>
+        <div class="bubble" role="status" aria-atomic="true">${initial.note}</div></div>
+      <div class="fx fx-theater">
+        <div class="fx-stage">${initial.html}</div>
+        <div class="fx-playhead"><span class="fx-counter"></span><div class="fx-track"><i></i></div>
+          <button type="button" class="fx-extra" data-act="more" hidden>Ещё примеры</button>
+        </div>
+        <div class="fx-playbar">
+          <button type="button" class="fx-tool" data-act="back" ${sequence.first?'disabled':''}><span aria-hidden="true">←</span> Шаг назад</button>
+          <button type="button" class="fx-tool primary" data-act="next">Далее <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>`;
+  const root=document.querySelector('.fx-lesson');
+  if(!root)return;
+  const get=selector=>root.querySelector(selector);
+  const stage=get('.fx-stage'),track=get('.fx-track i');
+  const back=get('[data-act="back"]'),next=get('[data-act="next"]'),more=get('[data-act="more"]');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let motion=null;
+  function buttons(){
+    back.disabled=sequence.first;
+    back.setAttribute('aria-disabled',String(sequence.first||motion?.direction===-1));
+    next.setAttribute('aria-disabled',String(motion?.direction===1));
+    next.innerHTML=sequence.last?'Играть с суммами':'Далее <span aria-hidden="true">→</span>';
+    more.hidden=!sequence.canAdd||!!motion;
+  }
+  function refresh(){
+    const {lesson,part,step,demos,note}=sequence.current;
+    L_i=lesson;
+    app.querySelector('.dots').innerHTML=lessonDots();
+    get('.lesson-count').textContent='Урок '+(lesson+1)+' из '+LESSONS.length;
+    get('h2').textContent=LESSONS[lesson].title;
+    get('.face').textContent=LESSONS[lesson].face;
+    get('.bubble').textContent=note;
+    get('.fx-parts').innerHTML=demos.map((d,i)=>`<span class="${i<part?'past':i===part?'current':''}">${d.label}</span>`).join('');
+    const count=demos[part].frames.length;
+    get('.fx-counter').textContent='Шаг '+(step+1)+' из '+count;
+    track.style.transform='scaleX('+((step+1)/count)+')';
+    buttons();
+  }
+  function move(direction){
+    if(motion?.direction===direction)return;
+    if(direction===1&&sequence.last)return begin(true);
+    if(direction===-1&&sequence.first)return;
+    const from=sequence.current;
+    if(direction===1)sequence.next();else sequence.back();
+    const to=sequence.current;
+    if(motion){
+      // Обратная кнопка работает и в середине перемещения, без скачка к концу.
+      motion.reverse();
+    }else if(!reduce.matches&&stage.animate&&from.demos===to.demos&&from.part===to.part){
+      motion=fxAnimateStep(stage,from,to,direction===-1,()=>{motion=null;buttons()});
+    }else stage.innerHTML=to.html;
+    refresh();
+  }
+  back.onclick=()=>move(-1);
+  next.onclick=()=>move(1);
+  more.onclick=()=>{if(!motion&&sequence.canAdd){sequence.more();move(1);next.focus()}};
+  fxStopLesson=()=>{
+    motion?.cancel();
+    fxStopLesson=()=>{};
+  };
+  refresh();
 }
 
 function fxBank(){
@@ -3466,7 +3601,7 @@ function fxSumsRound(topic,previous){
 function fxTask(row){
   const {prompt,ask,display,why,answer,ratio,cards,equation,sum=false}=row;
   const label=equation?'<span class="fx-answer-x">x =</span>':'Ответ';
-  const body=cards?fxBoard(cards,{game:true}):
+  const body=cards?fxBoard(cards):
     '<label class="p-answer">'+label+' <input id="ans" class="box" type="text" inputmode="none" autocomplete="off" maxlength="16" aria-label="Ответ" aria-describedby="fx-question fx-format" placeholder="?"></label>'+
     '<div class="fx-help" id="fx-format">'+(sum?'':'Для дроби используй / или запятую.')+'</div>';
   return {type:cards?'fractionDrop':'num',exerciseId:prompt,finalAnswerOnly:true,face:'🦉',q:ask,
